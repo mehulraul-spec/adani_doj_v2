@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adani DOJ Case — Social Intelligence Report</title>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-datalabels/2.2.0/chartjs-plugin-datalabels.min.js"></script>
+<style>
+:root{
+  --bk:#080808;--bk2:#111;--bk3:#1c1c1c;--bk4:#262626;
+  --wh:#fff;--off:#f0f0ee;--off2:#e8e8e5;--off3:#d8d8d4;
+  --mid:#444;--light:#666;--lighter:#888;
+  --rule:rgba(0,0,0,0.14);--rule-d:rgba(255,255,255,0.07);
+  --font:'League Spartan',system-ui,sans-serif;
+  --accent1:#c0392b;--accent2:#2c3e50;--accent3:#e67e22;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--wh);color:var(--bk);font-family:var(--font);-webkit-font-smoothing:antialiased;font-size:17px;line-height:1.65;}
+a{color:inherit;text-decoration:none;}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:300;background:var(--wh);display:flex;align-items:center;padding:0 36px;overflow-x:auto;scrollbar-width:none;border-bottom:2.5px solid rgba(0,0,0,0.12);box-shadow:0 1px 16px rgba(0,0,0,0.06);}
+.nav::-webkit-scrollbar{display:none;}
+.nav-logo{display:flex;align-items:center;padding:0 22px 0 0;margin-right:18px;border-right:1.5px solid var(--rule);flex-shrink:0;height:58px;}
+.logo-img{height:34px;width:auto;display:block;object-fit:contain;filter:grayscale(1);}
+.nav a{font-size:10px;font-weight:800;letter-spacing:2px;color:rgba(0,0,0,0.50);text-transform:uppercase;padding:18px 12px;white-space:nowrap;flex-shrink:0;border-bottom:2.5px solid transparent;transition:color .15s,border-color .15s;}
+.nav a:hover{color:var(--bk);border-color:rgba(0,0,0,0.30);}
+
+/* COVER */
+.cover{background:var(--bk);min-height:100vh;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;padding:56px;position:relative;overflow:hidden;gap:0;}
+.cover-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.018) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;}
+.cover-left{grid-column:1;grid-row:1/4;display:flex;flex-direction:column;justify-content:space-between;padding-right:52px;border-right:1px solid rgba(255,255,255,0.08);}
+.cover-right{grid-column:2;grid-row:1/4;display:flex;align-items:center;justify-content:center;padding-left:52px;position:relative;}
+.cover-eye{font-size:10px;font-weight:700;letter-spacing:4px;color:rgba(255,255,255,0.35);text-transform:uppercase;display:flex;align-items:center;gap:14px;margin-bottom:40px;}
+.cover-eye::before{content:'';width:30px;height:1px;background:rgba(255,255,255,0.28);}
+.cover h1{font-size:clamp(52px,5.8vw,90px);font-weight:900;color:#fff;line-height:0.88;letter-spacing:-3px;margin-bottom:32px;}
+.cover h1 em{font-style:normal;color:rgba(255,255,255,0.22);}
+.cover-sub{font-size:12px;font-weight:700;letter-spacing:2.5px;color:rgba(255,255,255,0.38);text-transform:uppercase;margin-bottom:32px;line-height:2;}
+.cover-desc{font-size:15px;color:rgba(255,255,255,0.55);max-width:520px;line-height:1.78;border-left:3px solid rgba(255,255,255,0.22);padding-left:18px;margin-bottom:48px;}
+.kpi-row{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,0.07);margin-top:auto;}
+.kpi{background:var(--bk2);padding:22px 20px;}
+.kpi-val{font-size:40px;font-weight:900;color:#fff;line-height:1;margin-bottom:6px;}
+.kpi-lbl{font-size:9px;font-weight:700;letter-spacing:1.8px;color:rgba(255,255,255,0.32);text-transform:uppercase;}
+.cover-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,0.07);padding-top:18px;flex-wrap:wrap;gap:10px;margin-top:32px;}
+.cover-foot-meta{font-size:10px;font-weight:600;letter-spacing:1.5px;color:rgba(255,255,255,0.22);text-transform:uppercase;}
+.badge{display:inline-block;background:rgba(255,255,255,0.10);color:rgba(255,255,255,0.60);font-size:9px;font-weight:800;letter-spacing:2px;padding:5px 13px;text-transform:uppercase;border:1px solid rgba(255,255,255,0.15);}
+/* Cover photo */
+.cover-photo{width:100%;max-width:420px;aspect-ratio:3/4;object-fit:cover;object-position:top;filter:grayscale(0.15) contrast(1.05);border:1px solid rgba(255,255,255,0.08);}
+.cover-photo-cap{font-size:9px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,0.22);text-transform:uppercase;margin-top:10px;text-align:center;}
+
+/* SECTIONS */
+.sec{padding:72px 52px;}
+.sec.dark{background:var(--bk);}
+.sec.grey{background:var(--off);}
+.sec.white{background:var(--wh);}
+.inner{max-width:1180px;margin:0 auto;}
+.ey{font-size:9px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:rgba(0,0,0,0.40);margin-bottom:6px;}
+.dark .ey{color:rgba(255,255,255,0.32);}
+.sec-h{font-size:clamp(32px,3.5vw,54px);font-weight:900;line-height:0.96;letter-spacing:-1.5px;margin-bottom:12px;}
+.dark .sec-h{color:#fff;}
+.sec-sub{font-size:16px;color:rgba(0,0,0,0.55);margin-bottom:40px;line-height:1.68;max-width:700px;}
+.dark .sec-sub{color:rgba(255,255,255,0.48);}
+
+/* SOURCE TAG */
+.src-tag{display:inline-flex;align-items:center;gap:5px;font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:3px 9px;border:1px solid var(--rule);color:rgba(0,0,0,0.50);margin-left:8px;vertical-align:middle;background:var(--off);}
+.dark .src-tag{border-color:var(--rule-d);color:rgba(255,255,255,0.40);background:var(--bk3);}
+
+/* FINDING CARDS */
+.finding-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--bk);margin-bottom:36px;}
+@media(max-width:1100px){.finding-grid{grid-template-columns:1fr 1fr;}}
+.finding{background:var(--off);padding:24px 18px;}
+.finding-num{font-size:28px;font-weight:900;color:rgba(0,0,0,0.15);line-height:1;margin-bottom:8px;}
+.finding-title{font-size:13px;font-weight:900;color:var(--bk);margin-bottom:6px;line-height:1.3;}
+.finding-body{font-size:13px;color:var(--mid);line-height:1.62;}
+
+/* CHART CARDS */
+.cc{background:var(--wh);border:1px solid rgba(0,0,0,0.12);padding:26px 28px;margin-bottom:16px;}
+.grey .cc{background:var(--wh);}
+.dark .cc{background:var(--bk3);border-color:var(--rule-d);}
+.cc-ey{font-size:9px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:rgba(0,0,0,0.38);margin-bottom:4px;}
+.dark .cc-ey{color:rgba(255,255,255,0.30);}
+.cc-h{font-size:18px;font-weight:900;margin-bottom:18px;color:var(--bk);letter-spacing:-0.3px;}
+.dark .cc-h{color:#fff;}
+.cc-source{font-size:9px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(0,0,0,0.38);margin-top:12px;padding-top:10px;border-top:1px solid rgba(0,0,0,0.10);}
+.dark .cc-source{color:rgba(255,255,255,0.30);border-color:var(--rule-d);}
+.ch{position:relative;}
+.h200{height:200px;} .h240{height:240px;} .h280{height:280px;} .h300{height:300px;} .h160{height:160px;}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+@media(max-width:900px){.g2,.g3{grid-template-columns:1fr;}.cover{grid-template-columns:1fr;}.cover-right{display:none;}}
+
+/* STAT TILES */
+.st{background:var(--off2);padding:26px 22px;border-left:4px solid var(--bk);}
+.grey .st{background:var(--wh);border-left-color:var(--bk);}
+.dark .st{background:var(--bk3);border-left-color:rgba(255,255,255,0.3);}
+.st-val{font-size:46px;font-weight:900;line-height:1;margin-bottom:5px;}
+.dark .st-val{color:#fff;}
+.st-lbl{font-size:10px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--mid);margin-bottom:4px;}
+.dark .st-lbl{color:rgba(255,255,255,0.45);}
+.st-ctx{font-size:14px;color:var(--mid);line-height:1.55;}
+.dark .st-ctx{color:rgba(255,255,255,0.52);}
+
+/* CALLOUT */
+.callout{background:var(--off2);padding:20px 24px;margin-bottom:16px;border-left:4px solid var(--bk);display:flex;gap:14px;align-items:flex-start;}
+.dark .callout{background:var(--bk3);border-color:rgba(255,255,255,0.28);}
+.callout-icon{font-size:20px;flex-shrink:0;margin-top:2px;}
+.callout-title{font-size:12px;font-weight:900;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:5px;color:var(--bk);}
+.dark .callout-title{color:#fff;}
+.callout-body{font-size:14px;color:var(--mid);line-height:1.68;}
+.dark .callout-body{color:rgba(255,255,255,0.60);}
+.callout-body strong{color:var(--bk);font-weight:800;}
+.dark .callout-body strong{color:#fff;}
+
+/* NARRATIVE BLOCK */
+.narrative{background:var(--wh);border:1px solid rgba(0,0,0,0.12);border-left:4px solid var(--bk);padding:28px 30px;margin-bottom:14px;}
+.grey .narrative{background:var(--off);border-left-color:var(--bk);}
+.nar-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:10px;}
+.nar-num{font-size:44px;font-weight:900;color:rgba(0,0,0,0.08);line-height:1;flex-shrink:0;}
+.nar-badge{display:inline-block;background:var(--bk);color:#fff;font-size:9px;font-weight:900;letter-spacing:2px;padding:3px 10px;text-transform:uppercase;margin-bottom:6px;}
+.nar-title{font-size:19px;font-weight:900;color:var(--bk);line-height:1.2;}
+.nar-body{font-size:14px;color:var(--mid);line-height:1.75;margin-bottom:14px;}
+.nar-quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+@media(max-width:900px){.nar-quotes{grid-template-columns:1fr;}}
+.nar-q{background:var(--off2);padding:14px 16px;border-top:3px solid var(--bk);}
+.nar-q-text{font-size:13px;font-style:italic;color:var(--mid);line-height:1.62;margin-bottom:7px;}
+.nar-q-handle{font-size:9px;font-weight:900;letter-spacing:1px;color:rgba(0,0,0,0.42);text-transform:uppercase;}
+.nar-q-src{font-size:9px;font-weight:700;color:rgba(0,0,0,0.32);text-transform:uppercase;letter-spacing:1px;float:right;}
+
+/* QUOTE WALL */
+.quote-wall{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+@media(max-width:900px){.quote-wall{grid-template-columns:1fr;}}
+.q-card{background:var(--off2);padding:20px;border-top:3px solid var(--bk);display:flex;flex-direction:column;gap:9px;}
+.q-text{font-size:14px;color:var(--mid);line-height:1.68;font-style:italic;}
+.q-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;}
+.q-handle{font-size:9px;font-weight:900;letter-spacing:1px;color:rgba(0,0,0,0.42);text-transform:uppercase;}
+.q-platform{font-size:9px;font-weight:800;letter-spacing:1px;padding:3px 8px;text-transform:uppercase;background:rgba(0,0,0,0.10);color:rgba(0,0,0,0.55);}
+
+/* SPLIT */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+@media(max-width:900px){.split{grid-template-columns:1fr;}}
+.split-pane{padding:28px;}
+.split-pane.left{background:var(--off2);border-right:1px solid rgba(0,0,0,0.12);}
+.split-pane.right{background:var(--off);}
+.split-label{font-size:9px;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:var(--mid);margin-bottom:10px;}
+.split-h{font-size:17px;font-weight:900;color:var(--bk);margin-bottom:12px;}
+.split-body{font-size:14px;color:var(--mid);line-height:1.70;}
+.split-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+.split-tag{font-size:9px;font-weight:800;letter-spacing:1px;padding:3px 10px;text-transform:uppercase;background:rgba(0,0,0,0.10);color:var(--mid);}
+
+/* ARCH CARDS */
+.arch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+@media(max-width:900px){.arch-grid{grid-template-columns:1fr;}}
+.arch-card{background:var(--off2);padding:22px;border-top:3px solid var(--bk);}
+.arch-icon{font-size:24px;margin-bottom:9px;}
+.arch-title{font-size:14px;font-weight:900;color:var(--bk);margin-bottom:6px;}
+.arch-body{font-size:13px;color:var(--mid);line-height:1.62;margin-bottom:9px;}
+.arch-q{font-size:12px;font-style:italic;color:var(--mid);border-left:3px solid rgba(0,0,0,0.18);padding-left:10px;line-height:1.58;}
+
+/* IMPLICATIONS */
+.impl-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px;}
+@media(max-width:900px){.impl-grid{grid-template-columns:1fr;}}
+.impl-card{padding:22px;border:1px solid rgba(0,0,0,0.12);border-top:4px solid var(--bk);background:var(--off);}
+.impl-card-label{font-size:9px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:var(--mid);margin-bottom:8px;}
+.impl-card-title{font-size:17px;font-weight:900;color:var(--bk);margin-bottom:9px;}
+.impl-card-body{font-size:14px;color:var(--mid);line-height:1.68;}
+.impl-card-body strong{color:var(--bk);font-weight:800;}
+
+/* CONSENSUS BAR */
+.consensus-bar{display:flex;height:52px;margin-bottom:14px;}
+.cb-anti{flex:0 0 95%;background:var(--bk);display:flex;align-items:center;padding:0 18px;}
+.cb-anti span{font-size:12px;font-weight:900;color:#fff;letter-spacing:1px;}
+.cb-pro{flex:0 0 5%;background:var(--off3);display:flex;align-items:center;justify-content:center;}
+.cb-pro span{font-size:9px;font-weight:900;color:var(--mid);}
+
+/* TABLE */
+.data-table{width:100%;border-collapse:collapse;font-size:13px;}
+.data-table th{font-size:9px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:var(--mid);padding:10px 12px;border-bottom:2.5px solid rgba(0,0,0,0.12);text-align:left;}
+.dark .data-table th{color:rgba(255,255,255,0.40);border-color:var(--rule-d);}
+.data-table td{padding:10px 12px;border-bottom:1px solid rgba(0,0,0,0.08);color:var(--mid);vertical-align:top;}
+.dark .data-table td{border-color:var(--rule-d);color:rgba(255,255,255,0.62);}
+.data-table tr:last-child td{border-bottom:none;}
+.data-table a{color:var(--bk);font-weight:700;text-decoration:underline;text-underline-offset:2px;}
+.dark .data-table a{color:#fff;}
+.rank-badge{display:inline-block;background:var(--bk);color:#fff;font-size:9px;font-weight:900;padding:3px 6px;min-width:22px;text-align:center;}
+.dark .rank-badge{background:rgba(255,255,255,0.18);}
+
+/* PROSE */
+.prose{font-size:15px;color:var(--mid);line-height:1.76;margin-bottom:16px;}
+.dark .prose{color:rgba(255,255,255,0.58);}
+.prose strong{color:var(--bk);font-weight:800;}
+.dark .prose strong{color:rgba(255,255,255,0.88);}
+
+/* SCORE DISPLAY */
+.score-display{display:flex;align-items:center;gap:24px;padding:24px 28px;background:var(--off2);border:1px solid rgba(0,0,0,0.12);border-left:5px solid var(--bk);margin-bottom:20px;}
+.score-number{font-size:80px;font-weight:900;color:var(--bk);line-height:1;letter-spacing:-3px;}
+.score-label{font-size:9px;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:var(--mid);margin-bottom:6px;}
+.score-desc{font-size:14px;color:var(--mid);line-height:1.65;}
+.score-desc strong{color:var(--bk);font-weight:800;}
+
+/* RULE */
+.rule{height:1px;background:rgba(0,0,0,0.08);}
+.rule.heavy{height:3px;background:var(--bk);}
+
+/* DATA FOOTNOTE */
+.data-fn{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--mid);margin-top:10px;padding-top:10px;border-top:1px solid rgba(0,0,0,0.10);}
+.dark .data-fn{color:rgba(255,255,255,0.30);border-color:var(--rule-d);}
+
+/* PHOTO INSET */
+.photo-inset{float:right;margin:0 0 24px 36px;width:260px;}
+.photo-inset img{width:100%;display:block;filter:grayscale(0.1) contrast(1.05);}
+.photo-inset-cap{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--mid);padding:7px 0;text-align:center;background:var(--off2);}
+
+/* SECTION PHOTO BAND */
+.photo-band{width:100%;height:340px;object-fit:cover;object-position:center 20%;display:block;filter:grayscale(0.10) contrast(1.08);margin-bottom:0;}
+.photo-band-wrap{position:relative;overflow:hidden;}
+.photo-band-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(0,0,0,0.60) 100%);display:flex;align-items:flex-end;padding:28px 52px;}
+.photo-band-label{font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.70);}
+
+/* PLATFORM PILL */
+.platform-pill{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;border:1px solid rgba(0,0,0,0.14);color:var(--mid);background:var(--off);}
+
+@media print{.nav{display:none;}.sec{page-break-inside:avoid;}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">
+    <img src="by_logo.jpg" alt="Barcode" class="logo-img">
+  </div>
+  <a href="#exec">Summary</a>
+  <a href="#sentiment">Sentiment</a>
+  <a href="#themes">Themes</a>
+  <a href="#consensus">Consensus</a>
+  <a href="#narratives">Narratives</a>
+  <a href="#creators">Creators</a>
+  <a href="#implications">Implications</a>
+  <a href="#quotes">Quotes</a>
+</nav>
+
+<!-- COVER -->
+<section class="cover" id="cover">
+  <div class="cover-grid"></div>
+  <div class="cover-left">
+    <div>
+      <div class="cover-eye">Social Listening & Sentiment Intelligence</div>
+      <h1>Adani DOJ<br>Case: <em>Social</em><br>Intel</h1>
+      <div class="cover-sub">Instagram · YouTube &nbsp;|&nbsp; Nov 2024 – May 2026 &nbsp;|&nbsp; Published May 2026</div>
+      <p class="cover-desc">US DOJ indicted Gautam Adani in Nov 2024 on bribery and fraud charges. By May 2026, all charges were dropped following an $18M SEC settlement, a $10B US investment pledge, and the hiring of Trump's personal attorney — triggering a global wave of institutional cynicism.</p>
+    </div>
+    <div>
+      <div class="kpi-row">
+        <div class="kpi"><div class="kpi-val">−0.68</div><div class="kpi-lbl">Net Sentiment Score</div></div>
+        <div class="kpi"><div class="kpi-val">88%</div><div class="kpi-lbl">Negative Signal Share</div></div>
+        <div class="kpi"><div class="kpi-val">95%+</div><div class="kpi-lbl">Anti-Establishment Voice</div></div>
+        <div class="kpi"><div class="kpi-val">IG + YT</div><div class="kpi-lbl">Platforms Tracked</div></div>
+      </div>
+      <div class="cover-foot">
+        <div class="cover-foot-meta">Barcode Entertainment · Confidential · May 2026</div>
+        <span class="badge">Instagram + YouTube · Nov '24 – May '26</span>
+      </div>
+    </div>
+  </div>
+  <div class="cover-right">
+    <div style="text-align:center;">
+      <img src="download.jpg"
+           alt="Gautam Adani"
+           class="cover-photo"
+           onerror="this.style.display='none';this.nextSibling.style.display='block';"
+      >
+      <div style="display:none;width:340px;height:460px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;">
+        <span style="font-size:11px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,0.20);text-transform:uppercase;">Gautam Adani</span>
+      </div>
+      <div class="cover-photo-cap">Gautam Adani — Subject of US DOJ Indictment, Nov 2024</div>
+    </div>
+  </div>
+</section>
+
+<div class="rule heavy"></div>
+
+<!-- EXECUTIVE SUMMARY -->
+<section class="sec grey" id="exec">
+  <div class="inner">
+    <div class="ey">01 — Executive Summary</div>
+    <h2 class="sec-h">Five Findings at a Glance</h2>
+    <p class="sec-sub">The digital verdict is already in. Across two major platforms and dozens of creators, public discourse treats systemic corruption as immovable fact — and sarcasm as the dominant language of civic grief.</p>
+    <div class="finding-grid">
+      <div class="finding">
+        <div class="finding-num">01</div>
+        <div class="finding-title">Institutionalised Cynicism</div>
+        <div class="finding-body">Prevailing sentiment is severely cynical. The public has bypassed guilt debates and accepted that international justice bends to extreme wealth.</div>
+      </div>
+      <div class="finding">
+        <div class="finding-num">02</div>
+        <div class="finding-title">Taxpayer-Funded Justice</div>
+        <div class="finding-body">The $10B US pledge is framed not as corporate expansion — but as a financial concession subsidized by the Indian taxpayer.</div>
+      </div>
+      <div class="finding">
+        <div class="finding-num">03</div>
+        <div class="finding-title">Two Parallel Outrages</div>
+        <div class="finding-body">Indian audiences mourn capital flight. Western audiences focus on degradation of US judicial independence. Same event, different grief.</div>
+      </div>
+      <div class="finding">
+        <div class="finding-num">04</div>
+        <div class="finding-title">Platform Architecture Split</div>
+        <div class="finding-body">Instagram = rapid outrage accelerant. YouTube = long-form ideological battleground where the highest-viewed video crossed 800K views.</div>
+      </div>
+      <div class="finding">
+        <div class="finding-num">05</div>
+        <div class="finding-title">Brand Risk is Severe</div>
+        <div class="finding-body">Any brand adjacent to Adani or "India Growth Story" campaigns faces immediate, severe risk. CSR messaging is actively mocked.</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-icon">📌</div>
+      <div>
+        <div class="callout-title">The Core Insight</div>
+        <div class="callout-body">This is not a sentiment problem. It is a <strong>narrative infrastructure problem</strong>. The sequence — indictment → lawyer hire → settlement → investment pledge → dismissal — is not being read as legal process. It is being read as a transaction. Every subsequent positive development becomes evidence of the same corruption. <strong>Standard reputation repair strategies will not work here.</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- SENTIMENT SCORECARD -->
+<section class="sec white" id="sentiment">
+  <div class="inner">
+    <div class="ey">02 — Sentiment Scorecard · Instagram + YouTube</div>
+    <h2 class="sec-h">A Quantified Collapse of Trust</h2>
+    <p class="sec-sub">The combined dataset is dominated by negativity — and crucially, sarcasm outperforms raw anger in algorithmic reach. Audiences reward dark humor over unfiltered outrage.</p>
+
+    <div class="score-display">
+      <div class="score-number">−0.68</div>
+      <div class="score-info">
+        <div class="score-label">Net Sentiment Score / −1 to +1 Scale · Instagram + YouTube Combined</div>
+        <div class="score-desc">Public discourse has moved beyond evidentiary debate. <strong>Sarcastic commentary achieves the highest algorithmic visibility</strong> on both platforms. The highest-liked IG comment received 3,417 likes; the top YT comment 683 — both sarcastic, not angry.</div>
+      </div>
+    </div>
+
+    <div class="g2">
+      <div class="cc">
+        <div class="cc-ey">Chart A — Volume Distribution</div>
+        <div class="cc-h">Sentiment Mix — Share of All Comments</div>
+        <div class="ch h300"><canvas id="sentDonut"></canvas></div>
+        <div class="cc-source">Instagram + YouTube combined · Scraped May 14–20, 2026</div>
+      </div>
+      <div class="cc">
+        <div class="cc-ey">Chart B — Engagement-Weighted (by comment likes)</div>
+        <div class="cc-h">What Gets Liked Most</div>
+        <div class="ch h300"><canvas id="sentEngagement"></canvas></div>
+        <div class="cc-source">Weighted by comment likes · Total IG likes: 17,981 · Total YT comment likes: 10,772</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-icon">💡</div>
+      <div>
+        <div class="callout-title">Sarcasm Wins the Algorithm</div>
+        <div class="callout-body">Sarcastic content makes up <strong>21% of comments by volume but captures 41.5% of all engagement by likes.</strong> Top IG comment (3,417 likes): <em>"The courts are sold out now. No integrity left"</em> — @anant_maheshwari06. Top YT comment (683 likes): <em>"Sir waha pe case toh hua, Hamare yaha toh yeh issue be nhi hai"</em> — @roohann1.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- THEME + AUDIENCE -->
+<section class="sec grey" id="themes">
+  <div class="inner">
+    <div class="ey">03 — Theme Map + Audience · Instagram + YouTube</div>
+    <h2 class="sec-h">What the Internet Is Saying, and Who</h2>
+    <p class="sec-sub">"Money Buys Justice" underpins nearly every conversation thread. A highly localized South Asian audience drives volume; a focused Western cohort amplifies the institutional decay angle.</p>
+
+    <div class="g2" style="margin-bottom:16px;">
+      <div class="cc">
+        <div class="cc-ey">Chart C — Normalized Theme Share</div>
+        <div class="cc-h">Dominant Themes in Cross-Platform Discourse</div>
+        <div class="ch h300"><canvas id="themeBar"></canvas></div>
+        <div class="cc-source">Thematic tagging via Gemini Deep Research · IG + YT combined · Values normalized so total = 100</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="cc" style="flex:1;margin-bottom:0;">
+          <div class="cc-ey">Chart D — Instagram Language</div>
+          <div class="cc-h">Language Split · IG Comments</div>
+          <div class="ch h200"><canvas id="langDonutIG"></canvas></div>
+          <div class="cc-source">Apify Instagram Comment Scraper · May 2026</div>
+        </div>
+        <div class="cc" style="flex:1;margin-bottom:0;">
+          <div class="cc-ey">Chart E — YouTube Language</div>
+          <div class="cc-h">Language Split · YT Videos</div>
+          <div class="ch h200"><canvas id="langDonutYT"></canvas></div>
+          <div class="cc-source">44 unique videos · 38 English (88%), 6 Hindi (14%) · YT Data API v3</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="split" style="border:1px solid rgba(0,0,0,0.12);">
+      <div class="split-pane left">
+        <div class="split-label">🇮🇳 Indian Audience — Dominant Voice</div>
+        <div class="split-h">Economic Anxiety & Betrayal</div>
+        <div class="split-body">Grief over capital flight. The $10B US pledge is read as direct expropriation of public wealth — funded by Indian taxpayers. Anger targets Modi's perceived complicity. Dominant in Hindi and Hinglish content.</div>
+        <div class="split-tags">
+          <span class="split-tag">Capital Flight</span><span class="split-tag">Taxpayer Burden</span><span class="split-tag">Monopoly</span><span class="split-tag">Political Nexus</span>
+        </div>
+      </div>
+      <div class="split-pane right">
+        <div class="split-label">🇺🇸 Western Audience — Targeted but Vocal</div>
+        <div class="split-h">Institutional Rot & Pay-to-Play</div>
+        <div class="split-body">Focus on erosion of US institutional integrity. The hiring of Trump's personal attorney = ultimate proof-point for a compromised DOJ. Concentrated in English-language posts and global finance channels.</div>
+        <div class="split-tags">
+          <span class="split-tag">Institutional Rot</span><span class="split-tag">Trump Angle</span><span class="split-tag">Judicial Collapse</span><span class="split-tag">Pay-to-Play</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="overflow-x:auto;margin-top:16px;">
+      <table class="data-table">
+        <thead>
+          <tr><th>Rank</th><th>Theme</th><th>Share</th><th>Platform Signal</th><th>What's driving it</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="rank-badge">1</span></td><td><strong>MONEY BUYS JUSTICE</strong></td><td>24.1</td><td><span class="platform-pill">IG + YT</span></td><td>$18M SEC settlement + $10B pledge seen as circumventing jurisprudence</td></tr>
+          <tr><td><span class="rank-badge">2</span></td><td><strong>POLITICAL NEXUS</strong></td><td>18.1</td><td><span class="platform-pill">IG + YT</span></td><td>Perceived Modi–Trump–Adani symbiosis</td></tr>
+          <tr><td><span class="rank-badge">3</span></td><td><strong>BRIBERY IRONY</strong></td><td>14.4</td><td><span class="platform-pill">IG Heavy</span></td><td>Paying to drop a bribery charge — dominant meme format</td></tr>
+          <tr><td><span class="rank-badge">4</span></td><td><strong>TAXPAYER MONEY</strong></td><td>11.8</td><td><span class="platform-pill">IG + YT</span></td><td>$275M OFAC penalty + US investments seen as funded by Indian citizens</td></tr>
+          <tr><td><span class="rank-badge">5</span></td><td><strong>DARK HUMOUR</strong></td><td>11.1</td><td><span class="platform-pill">IG Heavy</span></td><td>Satire as collective coping — highest engagement-per-comment ratio</td></tr>
+          <tr><td><span class="rank-badge">6</span></td><td><strong>CORPORATE MONOPOLY</strong></td><td>8.1</td><td><span class="platform-pill">YT Heavy</span></td><td>Anxiety over unchecked infrastructure dominance</td></tr>
+          <tr><td><span class="rank-badge">7</span></td><td><strong>TRUMP ANGLE</strong></td><td>6.7</td><td><span class="platform-pill">YT + Western IG</span></td><td>Transactional nature of the US administration</td></tr>
+          <tr><td><span class="rank-badge">8</span></td><td><strong>JUDICIAL DISTRUST</strong></td><td>5.6</td><td><span class="platform-pill">IG + YT</span></td><td>Explicit loss of faith in Indian agencies and US federal courts</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- CONSENSUS + NARRATIVES combined -->
+<section class="sec white" id="consensus">
+  <div class="inner">
+    <div class="ey">04 — Consensus + Top Narratives · Instagram + YouTube</div>
+    <h2 class="sec-h">Not a Debate. An Overwhelming Consensus.</h2>
+    <p class="sec-sub">The digital landscape is not balanced. Anti-establishment voices dominate both platforms by a massive margin — and five distinct narratives have crystallized into durable, counter-messaging-resistant belief systems.</p>
+
+    <div class="consensus-bar">
+      <div class="cb-anti"><span>ANTI-ESTABLISHMENT VOICE — 95%+ across Instagram + YouTube</span></div>
+      <div class="cb-pro"><span>&lt;5%</span></div>
+    </div>
+
+    <div class="g2" style="margin-bottom:28px;">
+      <div class="cc">
+        <div class="cc-ey">Chart F — Platform Breakdown</div>
+        <div class="cc-h">Anti vs Neutral vs Pro-Adani by Platform</div>
+        <div class="ch h240"><canvas id="proAntiBar"></canvas></div>
+        <div class="cc-source">Instagram + YouTube · Sentiment tagging via Gemini Deep Research · May 2026</div>
+      </div>
+      <div class="arch-grid" style="align-content:start;">
+        <div class="arch-card">
+          <div class="arch-icon">💼</div>
+          <div class="arch-title">The Pragmatic Capitalist</div>
+          <div class="arch-body">Defends allegations as the standard reality of global infrastructure business. Moral purity is impossible at scale.</div>
+          <div class="arch-q">"Everywhere in the world nothing without bribes work, why so biased only against adani" — @jineshhjainn</div>
+        </div>
+        <div class="arch-card">
+          <div class="arch-icon">🇮🇳</div>
+          <div class="arch-title">The Nationalist Defender</div>
+          <div class="arch-body">Frames any attack on Adani Group — including by foreign justice departments — as an attack on India's growth story.</div>
+          <div class="arch-q">"He is a diamond 💎 of this country" — @abk.mvi</div>
+        </div>
+        <div class="arch-card">
+          <div class="arch-icon">📊</div>
+          <div class="arch-title">The Market Realist</div>
+          <div class="arch-body">Focuses on utilitarian outcomes — jobs, tax revenue — arguing macroeconomic benefits outweigh regulatory infractions.</div>
+          <div class="arch-q">"These massive companies generate massive tax revenues and employment." — @jayakarpramod</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Narratives 1-5 -->
+    <div class="narrative">
+      <div class="nar-header">
+        <div class="nar-num">1</div>
+        <div>
+          <div class="nar-badge">45% Penetration · IG + YT</div>
+          <div class="nar-title">Weaponization of Capital — "Transactional Justice"</div>
+        </div>
+      </div>
+      <p class="nar-body">Audiences are no longer debating evidentiary merits. They've accepted guilt as fact and are marveling at capital's power to erase legal consequences. The $18M SEC settlement = an administrative fee paid to bypass the judicial system.</p>
+      <div class="nar-quotes">
+        <div class="nar-q"><div class="nar-q-text">"He was accused of Bribery & he saved himself by legally bribing US courts. Guess who is going to end-up paying that bribe money."</div><div class="nar-q-handle">@amir.nasir<span class="nar-q-src">IG</span></div></div>
+        <div class="nar-q"><div class="nar-q-text">"Law is only for the poor, for the rich it's just a game of loopholes."</div><div class="nar-q-handle">@hitesh_dodeja_7<span class="nar-q-src">IG</span></div></div>
+        <div class="nar-q"><div class="nar-q-text">"देश का पैसा लेकर विदेश में निवेश 😂" (Country's money taken for investment abroad)</div><div class="nar-q-handle">@easylearning1.2<span class="nar-q-src">YT · 524 likes</span></div></div>
+      </div>
+    </div>
+
+    <div class="narrative">
+      <div class="nar-header">
+        <div class="nar-num">2</div>
+        <div>
+          <div class="nar-badge">25% Penetration · IG Heavy</div>
+          <div class="nar-title">Great Indian Capital Flight & the Taxpayer Burden</div>
+        </div>
+      </div>
+      <p class="nar-body">Indian users view the $10B US pledge + $275M OFAC penalty as direct theft from the domestic economy. Public funds and inflated infrastructure costs are seen as subsidizing a billionaire's legal defense in a foreign jurisdiction.</p>
+      <div class="nar-quotes">
+        <div class="nar-q"><div class="nar-q-text">"We pay tax money to the govt, the govt gives that to 'the businessmen' as subsidy, and he then pays it to the USA as extortion."</div><div class="nar-q-handle">@ashvinsivadas<span class="nar-q-src">IG</span></div></div>
+        <div class="nar-q"><div class="nar-q-text">"Ten dollar billion paid for it from tax payer's money."</div><div class="nar-q-handle">@monikamathur1428<span class="nar-q-src">IG</span></div></div>
+        <div class="nar-q"><div class="nar-q-text">"Not banks. It's the Indian citizens who will be paying."</div><div class="nar-q-handle">@dickr66<span class="nar-q-src">IG · 328 likes</span></div></div>
+      </div>
+    </div>
+
+    <div class="narrative">
+      <div class="nar-header">
+        <div class="nar-num">3</div>
+        <div>
+          <div class="nar-badge">20% Penetration · YT Heavy</div>
+          <div class="nar-title">The Geopolitical Quid Pro Quo — Modi-Trump-Adani Axis</div>
+        </div>
+      </div>
+      <p class="nar-body">Users construct a geopolitical theory: India leveraged foreign policy (Russian oil, trade deals) to pressure the Trump administration. Adani Group = a protected geopolitical asset of the Indian state. Dominant in YT long-form finance and geopolitics content.</p>
+      <div class="nar-quotes">
+        <div class="nar-q"><div class="nar-q-text">"India's move to halt Russian oil purchases was not about policy alone, but allegedly a return favor for withdrawing the case against Adani."</div><div class="nar-q-handle">@sangeetha_kristal<span class="nar-q-src">IG · 914 likes</span></div></div>
+        <div class="nar-q"><div class="nar-q-text">"Send ED team to America"</div><div class="nar-q-handle">@joeljohn3194<span class="nar-q-src">YT · 316 likes</span></div></div>
+        <div class="nar-q"><div class="nar-q-text">"Modi played a bigger role than the 10b$."</div><div class="nar-q-handle">@arun_lals<span class="nar-q-src">IG</span></div></div>
+      </div>
+    </div>
+
+    <div class="narrative">
+      <div class="nar-header">
+        <div class="nar-num">4</div>
+        <div>
+          <div class="nar-badge">15% Penetration · Western + YT</div>
+          <div class="nar-title">Erosion of the Western Institutional Gold Standard</div>
+        </div>
+      </div>
+      <p class="nar-body">South Asian audiences historically viewed the US federal justice system as incorruptible. The May 2026 resolution has dismantled that illusion. Global audiences now conclude American regulatory bodies operate on a pay-to-play model.</p>
+      <div class="nar-quotes">
+        <div class="nar-q"><div class="nar-q-text">"Another example of how the billionaire boy club is above the law."</div><div class="nar-q-handle">@michael5171996<span class="nar-q-src">IG</span></div></div>
+        <div class="nar-q"><div class="nar-q-text">"Well, he's not investing 10 million in the country — he's giving it to Donald Trump personally."</div><div class="nar-q-handle">@lynnlawson184<span class="nar-q-src">IG</span></div></div>
+        <div class="nar-q"><div class="nar-q-text">"I am not gonna blame Adani. Till date, they said the USA systems are stronger 😂"</div><div class="nar-q-handle">@bandaru_rahul_<span class="nar-q-src">IG</span></div></div>
+      </div>
+    </div>
+
+    <div class="narrative">
+      <div class="nar-header">
+        <div class="nar-num">5</div>
+        <div>
+          <div class="nar-badge">10% Penetration · YT + IG</div>
+          <div class="nar-title">Infinite Monopoly & The Omnipotent State</div>
+        </div>
+      </div>
+      <p class="nar-body">Deep fatalism: if the US DOJ cannot hold the entity accountable, domestic regulatory pushback is futile. Breeds civic paralysis around privatization of Indian infrastructure. Heavily embedded in YT business strategy and infrastructure content.</p>
+      <div class="nar-quotes">
+        <div class="nar-q"><div class="nar-q-text">"This Monopoly is some day going to bring India to its knees. Adani has decided to straddle every key infrastructure."</div><div class="nar-q-handle">@rada_theexplorer<span class="nar-q-src">IG</span></div></div>
+        <div class="nar-q"><div class="nar-q-text">"Adani-Ambani the real owners of India."</div><div class="nar-q-handle">@subtlecurrytrait<span class="nar-q-src">IG</span></div></div>
+        <div class="nar-q"><div class="nar-q-text">"Ethics ka paper hata dena chahiye" (Ethics should be removed from UPSC syllabus)</div><div class="nar-q-handle">@AjaySinghAhir<span class="nar-q-src">YT · 353 likes</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- CREATOR LANDSCAPE + FINANCE -->
+<section class="sec grey" id="creators">
+  <div class="inner">
+    <div class="ey">05 — Creator Landscape + Finance Community · Instagram + YouTube</div>
+    <h2 class="sec-h">How Each Platform Processes the Story</h2>
+    <p class="sec-sub">Two architecturally distinct environments amplify entirely different aspects of the same narrative. Ethical outrage and financial nihilism coexist — and both are feeding the same conclusion.</p>
+
+    <div class="g2" style="margin-bottom:18px;">
+      <div class="cc">
+        <div class="cc-ey">Instagram Ecosystem</div>
+        <div class="cc-h">The Outrage Accelerant</div>
+        <p class="prose">Short-form visual content heavily favors political commentary and satire. Creators pair trending audio with rapid-fire text overlays highlighting the irony of "bribing the US government to drop a bribery charge." <strong>Platform constraints actively discourage nuance</strong> — rewarding cynical, easily digestible soundbites.</p>
+        <p class="prose" style="margin-bottom:0;">Zero observable evidence of paid partnerships defending the settlement across the IG dataset. The environment is too hostile — any attempt to frame the $10B pledge positively is immediately overwhelmed by sarcastic responses.</p>
+      </div>
+      <div class="cc">
+        <div class="cc-ey">YouTube Ecosystem · 44 Videos Tracked</div>
+        <div class="cc-h">The Ideological Battleground</div>
+        <p class="prose">Long-form allows creators to dissect SEC filings, OFAC sanctions, and the DOJ dismissal in depth. <strong>UPSC/EdTech creators frame settlements through "Utilitarianism in Ethics"</strong> — devastating systemic critique under the guise of objective education. The top single video (Mrunal Patel, Unacademy) crossed 816,000 views.</p>
+        <p class="prose" style="margin-bottom:0;">Independent digital news channels completely outmaneuver mainstream media in audience trust. Mainstream networks using "Relief Rally" / "Overhang Clears" terminology face highly toxic comment sections despite sanitized headline tones.</p>
+      </div>
+    </div>
+
+    <div class="cc">
+      <div class="cc-ey">Chart G — Top YouTube Videos by Views</div>
+      <div class="cc-h">Tracked YT Coverage — Top 10 by Views</div>
+      <div class="ch h280"><canvas id="ytViewsBar"></canvas></div>
+      <div class="cc-source">YouTube Data API v3 · Views, likes and comment counts as of scrape date May 20, 2026</div>
+    </div>
+
+    <div style="overflow-x:auto;margin-top:4px;">
+      <table class="data-table">
+        <thead>
+          <tr><th>#</th><th>Channel</th><th>Title</th><th>Views</th><th>Likes</th><th>Link</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="rank-badge">1</span></td><td><strong>Mrunal Patel Unacademy</strong></td><td>Adani Bribery Case Dropped by Trump for $10bn — Utilitarianism in Ethics</td><td>816,963</td><td>36,882</td><td><a href="https://www.youtube.com/watch?v=IS_um_7lbmo" target="_blank">↗</a></td></tr>
+          <tr><td><span class="rank-badge">2</span></td><td><strong>USA TODAY</strong></td><td>DOJ releases Epstein files records with accusations against…</td><td>252,004</td><td>2,181</td><td><a href="https://www.youtube.com/watch?v=j5bqZxZeHFI" target="_blank">↗</a></td></tr>
+          <tr><td><span class="rank-badge">3</span></td><td><strong>Article19 India</strong></td><td>BJP नेता बोले 62 हज़ार करोड़ का घोटाला, अडानी मुकदमा कर दे</td><td>163,631</td><td>11,731</td><td><a href="https://www.youtube.com/watch?v=4LKg2zt6nIQ" target="_blank">↗</a></td></tr>
+          <tr><td><span class="rank-badge">4</span></td><td><strong>CNN-News18</strong></td><td>Epstein Files Name Modi? US Drops Adani Charges...</td><td>127,927</td><td>515</td><td><a href="https://www.youtube.com/watch?v=vGQ5rIOxvtc" target="_blank">↗</a></td></tr>
+          <tr><td><span class="rank-badge">5</span></td><td><strong>Aism India</strong></td><td>Gautam Adani Charges Dropped — Full Analysis</td><td>106,895</td><td>5,395</td><td><a href="https://www.youtube.com/watch?v=e3hjtlGvgnc" target="_blank">↗</a></td></tr>
+          <tr><td><span class="rank-badge">6</span></td><td><strong>DoubleCheck By Sanket Upadhyay</strong></td><td>Adanis Hired Trump's Lawyer — What Really Happened</td><td>77,609</td><td>2,742</td><td><a href="https://www.youtube.com/watch?v=BjRrVwWiw8s" target="_blank">↗</a></td></tr>
+          <tr><td><span class="rank-badge">7</span></td><td><strong>The Hindu</strong></td><td>Epstein files: why has this triggered a political controversy</td><td>65,650</td><td>631</td><td><a href="https://www.youtube.com/watch?v=EUbAMgmL-x4" target="_blank">↗</a></td></tr>
+          <tr><td><span class="rank-badge">8</span></td><td><strong>The Lallantop</strong></td><td>96 हज़ार करोड़ का निवेश, 15 हज़ार जॉब, Gautam Adani</td><td>58,888</td><td>964</td><td><a href="https://www.youtube.com/watch?v=j27JyQ65Zt0" target="_blank">↗</a></td></tr>
+          <tr><td><span class="rank-badge">9</span></td><td><strong>varun upasani</strong></td><td>Narendra Modi Danced For Trump & Netanyahu? | Epstein Files</td><td>58,704</td><td>905</td><td><a href="https://www.youtube.com/watch?v=JBkk5-LFYHE" target="_blank">↗</a></td></tr>
+          <tr><td><span class="rank-badge">10</span></td><td><strong>The Indian Express</strong></td><td>"Trashy Ruminations By Convicted Criminal" — DOJ Response</td><td>53,468</td><td>466</td><td><a href="https://www.youtube.com/watch?v=7L17oKSgIMQ" target="_blank">↗</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="height:28px;"></div>
+
+    <!-- Finance -->
+    <div class="ey" style="margin-top:8px;">Finance Community Pulse · IG + YT</div>
+    <h3 style="font-size:clamp(24px,2.5vw,38px);font-weight:900;letter-spacing:-1px;margin-bottom:18px;">Ethical Outrage Meets Financial Nihilism</h3>
+    <div class="g2">
+      <div class="cc">
+        <div class="cc-ey">Mainstream Financial Media · YouTube</div>
+        <div class="cc-h">The "Relief Rally" Narrative</div>
+        <p class="prose" style="margin-bottom:0;">Bloomberg TV, Zee Business, and CNBC-TV18 enforce a sterile "Relief Rally" framing — focusing strictly on stock trajectory. This systematic ignoring of ethical implications is <strong>actively mocked in their own comment sections</strong>, resulting in highly toxic engagement despite sanitized headline tone.</p>
+      </div>
+      <div class="cc">
+        <div class="cc-ey">Retail Investor Reality · IG + YT</div>
+        <div class="cc-h">Financial Nihilism: "Buy the Dip"</div>
+        <p class="prose" style="margin-bottom:0;">Retail investors openly and cynically acknowledge corruption — then view <strong>confirmed state-level protection as an impenetrable investment moat.</strong> Demonstrated immunity from both the Indian government and the US DOJ is interpreted as the ultimate "too big to fail" signal. The dominant retail strategy: buy the dip.</p>
+      </div>
+    </div>
+    <div class="callout">
+      <div class="callout-icon">💡</div>
+      <div>
+        <div class="callout-title">The Financial Nihilism Paradox</div>
+        <div class="callout-body"><strong>Cynicism and investment are not mutually exclusive.</strong> Audiences openly mock the corruption, then invest anyway — because demonstrated immunity from both the Indian government and the US DOJ is the ultimate moat. Financial nihilism as investment strategy is the defining market psychology of this moment.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- IMPLICATIONS -->
+<section class="sec dark" id="implications">
+  <div class="inner">
+    <div class="ey">06 — Strategic Implications for Brands</div>
+    <h2 class="sec-h">What This Means for Your Brand</h2>
+    <p class="sec-sub">The most actionable intelligence in this report — directly informed by sentiment patterns across Instagram and YouTube discourse on this case.</p>
+
+    <div style="display:inline-flex;align-items:center;gap:10px;background:rgba(192,57,43,0.20);color:#e8a099;font-size:11px;font-weight:900;letter-spacing:2px;padding:9px 18px;text-transform:uppercase;margin-bottom:20px;border:1px solid rgba(192,57,43,0.35);">⚠ BRAND SAFETY RISK LEVEL: SEVERE</div>
+
+    <div class="impl-grid">
+      <div class="impl-card" style="background:var(--bk3);border-color:rgba(255,255,255,0.08);border-top-color:rgba(255,255,255,0.35);">
+        <div class="impl-card-label" style="color:rgba(255,255,255,0.45);">01 — Brand Safety</div>
+        <div class="impl-card-title" style="color:#fff;">Adani-Adjacent Association = Immediate Risk</div>
+        <p class="impl-card-body" style="color:rgba(255,255,255,0.60);">Any brand associating with Adani-adjacent initiatives, large-scale infrastructure partnerships, or generalized <strong style="color:#fff;">"India Growth Story" campaigns</strong> faces immediate severe risk. ESG space, clean energy startups, and financial institutions predicated on "transparency" must maintain a strict firewall.</p>
+      </div>
+      <div class="impl-card" style="background:var(--bk3);border-color:rgba(255,255,255,0.08);border-top-color:rgba(255,255,255,0.35);">
+        <div class="impl-card-label" style="color:rgba(255,255,255,0.45);">02 — CSR Failure</div>
+        <div class="impl-card-title" style="color:#fff;">Traditional CSR Messaging is Actively Mocked</div>
+        <p class="impl-card-body" style="color:rgba(255,255,255,0.60);">High media literacy audiences immediately identify and reject influencer-led CSR campaigns. When Adani's "Vantara" animal shelter surfaced in comments, users responded: <em>"Garib kee madat wala button ☑️"</em> — the checkbox-culture sarcasm that defines this discourse. Modern audiences treat CSR as reputation laundering.</p>
+      </div>
+      <div class="impl-card" style="background:var(--bk3);border-color:rgba(255,255,255,0.08);border-top-color:rgba(255,255,255,0.35);">
+        <div class="impl-card-label" style="color:rgba(255,255,255,0.45);">03 — Creator Archetypes to Leverage</div>
+        <div class="impl-card-title" style="color:#fff;">Two Safe Archetypes Exist</div>
+        <p class="impl-card-body" style="color:rgba(255,255,255,0.60);"><strong style="color:#fff;">Satire architects:</strong> Creators using dark humor for systemic critique have unprecedented organic reach with Gen Z/Millennial audiences.<br><br><strong style="color:#fff;">Educational loophole:</strong> Mrunal Patel Unacademy's 816,000+ views proves audiences crave systemic analysis packaged as objective education. EdTech, legal services, and analytical software all fit this frame.</p>
+      </div>
+      <div class="impl-card" style="background:var(--bk3);border-color:rgba(255,255,255,0.08);border-top-color:rgba(255,255,255,0.35);">
+        <div class="impl-card-label" style="color:rgba(255,255,255,0.45);">04 — Narrative White Space</div>
+        <div class="impl-card-title" style="color:#fff;">Champion SMEs & Decentralization</div>
+        <p class="impl-card-body" style="color:rgba(255,255,255,0.60);">Massive positive social capital exists, untapped. Resentment against corporate monopolies is at a peak. Brands that <strong style="color:#fff;">authentically champion SMEs, decentralized supply chains, and transparent business practices</strong> can capture this moment. "Antithesis of the billionaire boy club" is the most lucrative positioning available in the Indian digital market right now.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- MEMORABLE QUOTES + BACKGROUND -->
+<section class="sec white" id="quotes">
+  <div class="inner">
+    <div class="ey">07 — Voice of the Internet · Direct from Instagram + YouTube</div>
+    <h2 class="sec-h">Defining Quotes of the Moment</h2>
+    <p class="sec-sub">Pulled verbatim from the IG and YT datasets. These represent the digital zeitgeist of May 2026 — unedited, unfiltered, resonating across hundreds of likes each.</p>
+    <div class="quote-wall">
+      <div class="q-card">
+        <div class="q-text">"The courts are sold out now. No integrity left"</div>
+        <div class="q-meta"><span class="q-handle">@anant_maheshwari06</span><span class="q-platform">IG · 3,417 likes</span></div>
+      </div>
+      <div class="q-card">
+        <div class="q-text">"Sir waha pe case toh hua, Hamare yaha toh yeh issue be nhi hai 😂😂😂"</div>
+        <div class="q-meta"><span class="q-handle">@roohann1</span><span class="q-platform">YT · 683 likes</span></div>
+      </div>
+      <div class="q-card">
+        <div class="q-text">"देश का पैसा लेकर विदेश में निवेश 😂" (Country's money taken for investment abroad)</div>
+        <div class="q-meta"><span class="q-handle">@easylearning1.2</span><span class="q-platform">YT · 524 likes</span></div>
+      </div>
+      <div class="q-card">
+        <div class="q-text">"He was accused of Bribery & he saved himself by legally bribing US courts. Guess who is going to end-up paying that bribe money. 😂"</div>
+        <div class="q-meta"><span class="q-handle">@amir.nasir</span><span class="q-platform">IG</span></div>
+      </div>
+      <div class="q-card">
+        <div class="q-text">"Not dropped, settled. After paying hefty fine of 275 millions dollar. Remind me when was the last time an innocent person paid such huge fine."</div>
+        <div class="q-meta"><span class="q-handle">@sahi_baat_sahil</span><span class="q-platform">IG</span></div>
+      </div>
+      <div class="q-card">
+        <div class="q-text">"As a law student, judiciary is a joke 😢💯"</div>
+        <div class="q-meta"><span class="q-handle">@__.sudarshan__</span><span class="q-platform">IG · 859 likes</span></div>
+      </div>
+      <div class="q-card">
+        <div class="q-text">"We pay tax money to the govt, the govt gives that to 'the businessmen' as subsidy, and he then pays it to the USA as extortion. How are we even ok with this?"</div>
+        <div class="q-meta"><span class="q-handle">@ashvinsivadas</span><span class="q-platform">IG</span></div>
+      </div>
+      <div class="q-card">
+        <div class="q-text">"Ethics ka paper hata dena chahiye" (Ethics paper should be removed from UPSC syllabus)</div>
+        <div class="q-meta"><span class="q-handle">@AjaySinghAhir</span><span class="q-platform">YT · 353 likes</span></div>
+      </div>
+      <div class="q-card">
+        <div class="q-text">"India's move to halt Russian oil purchases was not about policy alone, but allegedly a return favor for withdrawing the case against Adani."</div>
+        <div class="q-meta"><span class="q-handle">@sangeetha_kristal</span><span class="q-platform">IG · 914 likes</span></div>
+      </div>
+      <div class="q-card">
+        <div class="q-text">"Reminds me of the dialogue from Succession — 'Money wins. Always'"</div>
+        <div class="q-meta"><span class="q-handle">@sumeet_4679</span><span class="q-platform">IG</span></div>
+      </div>
+      <div class="q-card">
+        <div class="q-text">"Well, he's not investing 10 million in the country — he's giving it to Donald Trump personally."</div>
+        <div class="q-meta"><span class="q-handle">@lynnlawson184</span><span class="q-platform">IG</span></div>
+      </div>
+      <div class="q-card">
+        <div class="q-text">"Send ED team to America"</div>
+        <div class="q-meta"><span class="q-handle">@joeljohn3194</span><span class="q-platform">YT · 316 likes</span></div>
+      </div>
+    </div>
+    <div class="data-fn" style="margin-top:16px;">All quotes above pulled verbatim from Instagram and YouTube comment datasets · Scraped May 14–20, 2026 · Like counts as of scrape date</div>
+
+    <!-- Background -->
+    <div style="height:56px;"></div>
+    <div class="ey" id="background">Case Background</div>
+    <h3 style="font-size:clamp(24px,2.5vw,38px);font-weight:900;letter-spacing:-1px;margin-bottom:24px;">From Indictment to Dismissal</h3>
+    <div class="g2">
+      <div>
+        <p class="prose"><strong>Nov 2024:</strong> US DOJ indicted Gautam Adani on bribery and securities fraud charges — a $265M alleged scheme to bribe Indian state officials for solar energy contracts. SEC filed simultaneous civil fraud charges.</p>
+        <p class="prose"><strong>2025 — The Pivot:</strong> Adani Group retained Robert Giuffra Jr. — simultaneously serving as defense attorney for US President Donald Trump — as lead counsel. This single hiring decision became the central proof-point for the political intervention narrative across social media.</p>
+      </div>
+      <div>
+        <p class="prose"><strong>Early 2026:</strong> $18M SEC settlement (no admission of wrongdoing) + $275M OFAC penalty for Iranian gas sanctions violations. Separately: $10B US infrastructure investment pledge and a commitment to create 15,000 American jobs.</p>
+        <p class="prose"><strong>May 2026:</strong> DOJ permanently dropped all criminal fraud charges. For social media audiences, the sequence — indictment → lawyer hire → settlement → pledge → dismissal — was not read as legal process. <strong>It was read as a transaction.</strong></p>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:8px;">
+      <div class="callout-icon">⚠️</div>
+      <div>
+        <div class="callout-title">Disclaimer</div>
+        <div class="callout-body">This report reflects public social media sentiment only and does not represent legal conclusions regarding the Adani Group or any related legal proceedings. All commentary cited represents individual user opinions scraped from public platforms. Sentiment tagging performed via Gemini Deep Research on the unified cross-platform dataset.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+Chart.register(ChartDataLabels);
+Chart.defaults.font.family = "'League Spartan', system-ui, sans-serif";
+Chart.defaults.font.size = 11;
+
+const TL = {color:'rgba(0,0,0,0.45)',font:{size:11,family:"'League Spartan', sans-serif"}};
+const GL = {color:'rgba(0,0,0,0.06)',borderDash:[2,4]};
+
+// Color palettes for charts
+const COLORS_SENTIMENT = ['#1a1a2e','#16213e','#0f3460','#533483','#e94560','#f5a623','#7ed321','#4a90e2','#bd10e0','#50e3c2','#9b9b9b'];
+const COLORS_THEME = ['#c0392b','#e67e22','#f1c40f','#27ae60','#2980b9','#8e44ad','#16a085','#d35400'];
+const COLORS_LANG = ['#1a1a2e','#e94560','#f5a623','#27ae60'];
+
+// CHART A — Sentiment Donut
+(function(){
+  const ctx = document.getElementById('sentDonut');
+  const data = [82,50,38,29,12,10,8,4,2,1,1];
+  const labels = ['Cynical','Sarcastic','Anti-Govt','Outraged','Neutral:Info','Ambiguous','Anti-Adani','Informational','Curious','Supportive','Nationalist'];
+  const total = data.reduce((a,b)=>a+b,0);
+  new Chart(ctx, {
+    type:'doughnut',
+    data:{
+      labels,
+      datasets:[{
+        data,
+        backgroundColor:COLORS_SENTIMENT,
+        borderColor:'#fff',
+        borderWidth:2,
+        hoverOffset:6
+      }]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false, cutout:'52%',
+      plugins:{
+        legend:{position:'right',labels:{color:'rgba(0,0,0,0.60)',boxWidth:10,font:{size:10},padding:7}},
+        datalabels:{
+          display:ctx=>ctx.dataset.data[ctx.dataIndex]/total > 0.04,
+          color:'#fff',
+          font:{size:10,weight:900},
+          formatter:(v)=>((v/total)*100).toFixed(0)+'%'
+        },
+        tooltip:{callbacks:{label:c=>` ${c.label}: ${((c.parsed/total)*100).toFixed(1)}%`}}
+      }
+    }
+  });
+})();
+
+// CHART B — Engagement Weighted
+(function(){
+  const ctx = document.getElementById('sentEngagement');
+  new Chart(ctx,{
+    type:'bar',
+    data:{
+      labels:['Neg: Sarcastic','Neg: Cynical','Neg: Anti-Govt','Neg: Outraged','Neutral/Positive'],
+      datasets:[{
+        label:'% of weighted engagement',
+        data:[41.5,38.2,11.3,7.1,1.9],
+        backgroundColor:['#c0392b','#e67e22','#f39c12','#8e44ad','#27ae60'],
+        borderWidth:0, borderRadius:3
+      }]
+    },
+    options:{
+      indexAxis:'y', responsive:true, maintainAspectRatio:false,
+      plugins:{
+        legend:{display:false},
+        datalabels:{color:'#fff',anchor:'end',align:'start',font:{size:11,weight:900},formatter:v=>v+'%'},
+        tooltip:{callbacks:{label:c=>` ${c.parsed.x}% of weighted engagement`}}
+      },
+      scales:{
+        x:{grid:GL,ticks:{...TL,callback:v=>v+'%'},max:50},
+        y:{grid:{display:false},ticks:TL}
+      }
+    }
+  });
+})();
+
+// CHART C — Theme Bar
+(function(){
+  const ctx = document.getElementById('themeBar');
+  new Chart(ctx,{
+    type:'bar',
+    data:{
+      labels:['MONEY BUYS\nJUSTICE','POLITICAL\nNEXUS','BRIBERY\nIRONY','TAXPAYER\nMONEY','DARK\nHUMOUR','CORPORATE\nMONOPOLY','TRUMP\nANGLE','JUDICIAL\nDISTRUST'],
+      datasets:[{
+        data:[24.1,18.1,14.4,11.8,11.1,8.1,6.7,5.6],
+        backgroundColor:COLORS_THEME,
+        borderWidth:0, borderRadius:3
+      }]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{
+        legend:{display:false},
+        datalabels:{color:'#fff',anchor:'end',align:'start',font:{size:10,weight:900},formatter:v=>v},
+        tooltip:{callbacks:{label:c=>` Share: ${c.parsed.y} (normalized to 100)`}}
+      },
+      scales:{
+        x:{grid:{display:false},ticks:{...TL,font:{size:10}}},
+        y:{grid:GL,ticks:{...TL},max:28,title:{display:true,text:'Normalized Share',color:'rgba(0,0,0,0.38)',font:{size:10}}}
+      }
+    }
+  });
+})();
+
+// CHART D — IG Language Donut
+(function(){
+  const ctx = document.getElementById('langDonutIG');
+  const data = [72.2,17.1,10.0,0.7];
+  const labels = ['English','Emoji/Symbol','Hinglish','Hindi'];
+  new Chart(ctx,{
+    type:'doughnut',
+    data:{
+      labels,
+      datasets:[{
+        data,
+        backgroundColor:COLORS_LANG,
+        borderColor:'#fff', borderWidth:2, hoverOffset:4
+      }]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false, cutout:'52%',
+      plugins:{
+        legend:{position:'right',labels:{color:'rgba(0,0,0,0.60)',boxWidth:9,font:{size:10},padding:5}},
+        datalabels:{
+          display:ctx=>ctx.dataset.data[ctx.dataIndex]>4,
+          color:'#fff',font:{size:10,weight:900},
+          formatter:v=>v+'%'
+        },
+        tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed}%`}}
+      }
+    }
+  });
+})();
+
+// CHART E — YT Language Donut
+(function(){
+  const ctx = document.getElementById('langDonutYT');
+  const data = [86.4,13.6];
+  const labels = ['English (38 videos)','Hindi (6 videos)'];
+  new Chart(ctx,{
+    type:'doughnut',
+    data:{
+      labels,
+      datasets:[{
+        data,
+        backgroundColor:['#1a1a2e','#e94560'],
+        borderColor:'#fff', borderWidth:2, hoverOffset:4
+      }]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false, cutout:'52%',
+      plugins:{
+        legend:{position:'right',labels:{color:'rgba(0,0,0,0.60)',boxWidth:9,font:{size:10},padding:5}},
+        datalabels:{
+          color:'#fff',font:{size:11,weight:900},
+          formatter:v=>v+'%'
+        },
+        tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed}%`}}
+      }
+    }
+  });
+})();
+
+// CHART F — Pro vs Anti Bar
+(function(){
+  const ctx = document.getElementById('proAntiBar');
+  new Chart(ctx,{
+    type:'bar',
+    data:{
+      labels:['Instagram','YouTube','Combined'],
+      datasets:[
+        {label:'Anti-Establishment',data:[94,96,95],backgroundColor:'#c0392b',borderWidth:0,borderRadius:3},
+        {label:'Neutral',data:[4,3,4],backgroundColor:'#e67e22',borderWidth:0,borderRadius:3},
+        {label:'Pro-Adani',data:[2,1,1],backgroundColor:'#27ae60',borderWidth:0,borderRadius:3}
+      ]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{
+        legend:{position:'bottom',labels:{color:'rgba(0,0,0,0.55)',boxWidth:10,font:{size:11},padding:14}},
+        datalabels:{
+          display:ctx=>ctx.dataset.data[ctx.dataIndex]>2,
+          color:'#fff',font:{size:10,weight:900},
+          formatter:v=>v+'%'
+        },
+        tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y}%`}}
+      },
+      scales:{
+        x:{grid:{display:false},ticks:TL,stacked:true},
+        y:{grid:GL,ticks:{...TL,callback:v=>v+'%'},max:105,stacked:true}
+      }
+    }
+  });
+})();
+
+// CHART G — YT Views Bar
+(function(){
+  const ctx = document.getElementById('ytViewsBar');
+  const channels = ['Mrunal Patel\nUnacademy','USA TODAY','Article19\nIndia','CNN-News18','Aism India','DoubleCheck\nSanket','The Hindu','The Lallantop'];
+  const views = [816963,252004,163631,127927,106895,77609,65650,58888];
+  const barColors = ['#c0392b','#e67e22','#f1c40f','#27ae60','#2980b9','#8e44ad','#16a085','#d35400'];
+  new Chart(ctx,{
+    type:'bar',
+    data:{
+      labels:channels,
+      datasets:[{
+        label:'Views',
+        data:views,
+        backgroundColor:barColors,
+        borderWidth:0, borderRadius:3
+      }]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{
+        legend:{display:false},
+        datalabels:{
+          color:'#fff',anchor:'end',align:'start',
+          font:{size:9,weight:900},
+          formatter:v=>v>=1000?Math.round(v/1000)+'K':v
+        },
+        tooltip:{callbacks:{label:c=>` Views: ${Number(c.parsed.y).toLocaleString()}`}}
+      },
+      scales:{
+        x:{grid:{display:false},ticks:{...TL,font:{size:10}}},
+        y:{grid:GL,ticks:{...TL,callback:v=>v>=1000?v/1000+'K':v},max:920000}
+      }
+    }
+  });
+})();
+
+// NAV smooth scroll
+document.querySelectorAll('.nav a').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+</script>
+</body>
+</html>
