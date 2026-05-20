@@ -30,10 +30,10 @@ a{color:inherit;text-decoration:none;}
 .nav a:hover{color:var(--bk);border-color:rgba(0,0,0,0.30);}
 
 /* COVER */
-.cover{background:var(--bk);min-height:100vh;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;padding:56px;position:relative;overflow:hidden;gap:0;}
+.cover{background:var(--bk);min-height:100vh;display:grid;grid-template-columns:1fr 1fr;padding:56px;position:relative;overflow:hidden;gap:0;align-items:stretch;}
 .cover-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.018) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;}
-.cover-left{grid-column:1;grid-row:1/4;display:flex;flex-direction:column;justify-content:space-between;padding-right:52px;border-right:1px solid rgba(255,255,255,0.08);}
-.cover-right{grid-column:2;grid-row:1/4;display:flex;align-items:center;justify-content:center;padding-left:52px;position:relative;}
+.cover-left{grid-column:1;display:flex;flex-direction:column;justify-content:space-between;padding-right:52px;border-right:1px solid rgba(255,255,255,0.08);}
+.cover-right{grid-column:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-left:52px;position:relative;gap:10px;}
 .cover-eye{font-size:10px;font-weight:700;letter-spacing:4px;color:rgba(255,255,255,0.35);text-transform:uppercase;display:flex;align-items:center;gap:14px;margin-bottom:40px;}
 .cover-eye::before{content:'';width:30px;height:1px;background:rgba(255,255,255,0.28);}
 .cover h1{font-size:clamp(52px,5.8vw,90px);font-weight:900;color:#fff;line-height:0.88;letter-spacing:-3px;margin-bottom:32px;}
@@ -47,9 +47,9 @@ a{color:inherit;text-decoration:none;}
 .cover-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,0.07);padding-top:18px;flex-wrap:wrap;gap:10px;margin-top:32px;}
 .cover-foot-meta{font-size:10px;font-weight:600;letter-spacing:1.5px;color:rgba(255,255,255,0.22);text-transform:uppercase;}
 .badge{display:inline-block;background:rgba(255,255,255,0.10);color:rgba(255,255,255,0.60);font-size:9px;font-weight:800;letter-spacing:2px;padding:5px 13px;text-transform:uppercase;border:1px solid rgba(255,255,255,0.15);}
-/* Cover photo */
-.cover-photo{width:100%;max-width:420px;aspect-ratio:3/4;object-fit:cover;object-position:top;filter:grayscale(0.15) contrast(1.05);border:1px solid rgba(255,255,255,0.08);}
-.cover-photo-cap{font-size:9px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,0.22);text-transform:uppercase;margin-top:10px;text-align:center;}
+/* Cover photo — fills right column flush from top */
+.cover-photo{width:100%;height:auto;max-height:78vh;object-fit:cover;object-position:center top;filter:grayscale(0.10) contrast(1.05);border:1px solid rgba(255,255,255,0.08);display:block;}
+.cover-photo-cap{font-size:9px;font-weight:700;letter-spacing:2px;color:rgb(231, 224, 224);text-transform:uppercase;text-align:center;width:100%;}
 
 /* SECTIONS */
 .sec{padding:72px 52px;}
@@ -210,17 +210,6 @@ a{color:inherit;text-decoration:none;}
 .data-fn{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--mid);margin-top:10px;padding-top:10px;border-top:1px solid rgba(0,0,0,0.10);}
 .dark .data-fn{color:rgba(255,255,255,0.30);border-color:var(--rule-d);}
 
-/* PHOTO INSET */
-.photo-inset{float:right;margin:0 0 24px 36px;width:260px;}
-.photo-inset img{width:100%;display:block;filter:grayscale(0.1) contrast(1.05);}
-.photo-inset-cap{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--mid);padding:7px 0;text-align:center;background:var(--off2);}
-
-/* SECTION PHOTO BAND */
-.photo-band{width:100%;height:340px;object-fit:cover;object-position:center 20%;display:block;filter:grayscale(0.10) contrast(1.08);margin-bottom:0;}
-.photo-band-wrap{position:relative;overflow:hidden;}
-.photo-band-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(0,0,0,0.60) 100%);display:flex;align-items:flex-end;padding:28px 52px;}
-.photo-band-label{font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.70);}
-
 /* PLATFORM PILL */
 .platform-pill{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;border:1px solid rgba(0,0,0,0.14);color:var(--mid);background:var(--off);}
 
@@ -249,14 +238,14 @@ a{color:inherit;text-decoration:none;}
   <div class="cover-grid"></div>
   <div class="cover-left">
     <div>
-      <div class="cover-eye">Social Listening & Sentiment Intelligence</div>
+      <div class="cover-eye">Social Listening &amp; Sentiment Intelligence</div>
       <h1>Adani DOJ<br>Case: <em>Social</em><br>Intel</h1>
       <div class="cover-sub">Instagram · YouTube &nbsp;|&nbsp; Nov 2024 – May 2026 &nbsp;|&nbsp; Published May 2026</div>
       <p class="cover-desc">US DOJ indicted Gautam Adani in Nov 2024 on bribery and fraud charges. By May 2026, all charges were dropped following an $18M SEC settlement, a $10B US investment pledge, and the hiring of Trump's personal attorney — triggering a global wave of institutional cynicism.</p>
     </div>
     <div>
       <div class="kpi-row">
-        <div class="kpi"><div class="kpi-val">−0.68</div><div class="kpi-lbl">Net Sentiment Score</div></div>
+        <div class="kpi"><div class="kpi-val" style="color:#e74c3c;">−0.68</div><div class="kpi-lbl">Net Sentiment Score</div></div>
         <div class="kpi"><div class="kpi-val">88%</div><div class="kpi-lbl">Negative Signal Share</div></div>
         <div class="kpi"><div class="kpi-val">95%+</div><div class="kpi-lbl">Anti-Establishment Voice</div></div>
         <div class="kpi"><div class="kpi-val">IG + YT</div><div class="kpi-lbl">Platforms Tracked</div></div>
@@ -268,17 +257,11 @@ a{color:inherit;text-decoration:none;}
     </div>
   </div>
   <div class="cover-right">
-    <div style="text-align:center;">
-      <img src="download.jpg"
-           alt="Gautam Adani"
-           class="cover-photo"
-           onerror="this.style.display='none';this.nextSibling.style.display='block';"
-      >
-      <div style="display:none;width:340px;height:460px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;">
-        <span style="font-size:11px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,0.20);text-transform:uppercase;">Gautam Adani</span>
-      </div>
-      <div class="cover-photo-cap">Gautam Adani — Subject of US DOJ Indictment, Nov 2024</div>
-    </div>
+    <img src="afr1tnho_gautam-adani_625x300_16_January_24.webp"
+         alt="Gautam Adani"
+         class="cover-photo"
+    >
+    <div class="cover-photo-cap">Gautam Adani — Subject of US DOJ Indictment</div>
   </div>
 </section>
 
@@ -338,7 +321,7 @@ a{color:inherit;text-decoration:none;}
     <p class="sec-sub">The combined dataset is dominated by negativity — and crucially, sarcasm outperforms raw anger in algorithmic reach. Audiences reward dark humor over unfiltered outrage.</p>
 
     <div class="score-display">
-      <div class="score-number">−0.68</div>
+      <div class="score-number" style="color:#e74c3c;">−0.68</div>
       <div class="score-info">
         <div class="score-label">Net Sentiment Score / −1 to +1 Scale · Instagram + YouTube Combined</div>
         <div class="score-desc">Public discourse has moved beyond evidentiary debate. <strong>Sarcastic commentary achieves the highest algorithmic visibility</strong> on both platforms. The highest-liked IG comment received 3,417 likes; the top YT comment 683 — both sarcastic, not angry.</div>
@@ -397,7 +380,7 @@ a{color:inherit;text-decoration:none;}
           <div class="cc-ey">Chart E — YouTube Language</div>
           <div class="cc-h">Language Split · YT Videos</div>
           <div class="ch h200"><canvas id="langDonutYT"></canvas></div>
-          <div class="cc-source">44 unique videos · 38 English (88%), 6 Hindi (14%) · YT Data API v3</div>
+          <div class="cc-source">30 unique videos · 26 English (87%), 4 Hindi (13%) · YT Data API v3</div>
         </div>
       </div>
     </div>
@@ -405,7 +388,7 @@ a{color:inherit;text-decoration:none;}
     <div class="split" style="border:1px solid rgba(0,0,0,0.12);">
       <div class="split-pane left">
         <div class="split-label">🇮🇳 Indian Audience — Dominant Voice</div>
-        <div class="split-h">Economic Anxiety & Betrayal</div>
+        <div class="split-h">Economic Anxiety &amp; Betrayal</div>
         <div class="split-body">Grief over capital flight. The $10B US pledge is read as direct expropriation of public wealth — funded by Indian taxpayers. Anger targets Modi's perceived complicity. Dominant in Hindi and Hinglish content.</div>
         <div class="split-tags">
           <span class="split-tag">Capital Flight</span><span class="split-tag">Taxpayer Burden</span><span class="split-tag">Monopoly</span><span class="split-tag">Political Nexus</span>
@@ -413,7 +396,7 @@ a{color:inherit;text-decoration:none;}
       </div>
       <div class="split-pane right">
         <div class="split-label">🇺🇸 Western Audience — Targeted but Vocal</div>
-        <div class="split-h">Institutional Rot & Pay-to-Play</div>
+        <div class="split-h">Institutional Rot &amp; Pay-to-Play</div>
         <div class="split-body">Focus on erosion of US institutional integrity. The hiring of Trump's personal attorney = ultimate proof-point for a compromised DOJ. Concentrated in English-language posts and global finance channels.</div>
         <div class="split-tags">
           <span class="split-tag">Institutional Rot</span><span class="split-tag">Trump Angle</span><span class="split-tag">Judicial Collapse</span><span class="split-tag">Pay-to-Play</span>
@@ -485,6 +468,7 @@ a{color:inherit;text-decoration:none;}
     </div>
 
     <!-- Narratives 1-5 -->
+    <div id="narratives"></div>
     <div class="narrative">
       <div class="nar-header">
         <div class="nar-num">1</div>
@@ -495,7 +479,7 @@ a{color:inherit;text-decoration:none;}
       </div>
       <p class="nar-body">Audiences are no longer debating evidentiary merits. They've accepted guilt as fact and are marveling at capital's power to erase legal consequences. The $18M SEC settlement = an administrative fee paid to bypass the judicial system.</p>
       <div class="nar-quotes">
-        <div class="nar-q"><div class="nar-q-text">"He was accused of Bribery & he saved himself by legally bribing US courts. Guess who is going to end-up paying that bribe money."</div><div class="nar-q-handle">@amir.nasir<span class="nar-q-src">IG</span></div></div>
+        <div class="nar-q"><div class="nar-q-text">"He was accused of Bribery &amp; he saved himself by legally bribing US courts. Guess who is going to end-up paying that bribe money."</div><div class="nar-q-handle">@amir.nasir<span class="nar-q-src">IG</span></div></div>
         <div class="nar-q"><div class="nar-q-text">"Law is only for the poor, for the rich it's just a game of loopholes."</div><div class="nar-q-handle">@hitesh_dodeja_7<span class="nar-q-src">IG</span></div></div>
         <div class="nar-q"><div class="nar-q-text">"देश का पैसा लेकर विदेश में निवेश 😂" (Country's money taken for investment abroad)</div><div class="nar-q-handle">@easylearning1.2<span class="nar-q-src">YT · 524 likes</span></div></div>
       </div>
@@ -506,7 +490,7 @@ a{color:inherit;text-decoration:none;}
         <div class="nar-num">2</div>
         <div>
           <div class="nar-badge">25% Penetration · IG Heavy</div>
-          <div class="nar-title">Great Indian Capital Flight & the Taxpayer Burden</div>
+          <div class="nar-title">Great Indian Capital Flight &amp; the Taxpayer Burden</div>
         </div>
       </div>
       <p class="nar-body">Indian users view the $10B US pledge + $275M OFAC penalty as direct theft from the domestic economy. Public funds and inflated infrastructure costs are seen as subsidizing a billionaire's legal defense in a foreign jurisdiction.</p>
@@ -554,7 +538,7 @@ a{color:inherit;text-decoration:none;}
         <div class="nar-num">5</div>
         <div>
           <div class="nar-badge">10% Penetration · YT + IG</div>
-          <div class="nar-title">Infinite Monopoly & The Omnipotent State</div>
+          <div class="nar-title">Infinite Monopoly &amp; The Omnipotent State</div>
         </div>
       </div>
       <p class="nar-body">Deep fatalism: if the US DOJ cannot hold the entity accountable, domestic regulatory pushback is futile. Breeds civic paralysis around privatization of Indian infrastructure. Heavily embedded in YT business strategy and infrastructure content.</p>
@@ -584,7 +568,7 @@ a{color:inherit;text-decoration:none;}
         <p class="prose" style="margin-bottom:0;">Zero observable evidence of paid partnerships defending the settlement across the IG dataset. The environment is too hostile — any attempt to frame the $10B pledge positively is immediately overwhelmed by sarcastic responses.</p>
       </div>
       <div class="cc">
-        <div class="cc-ey">YouTube Ecosystem · 44 Videos Tracked</div>
+        <div class="cc-ey">YouTube Ecosystem · 30 Videos Tracked</div>
         <div class="cc-h">The Ideological Battleground</div>
         <p class="prose">Long-form allows creators to dissect SEC filings, OFAC sanctions, and the DOJ dismissal in depth. <strong>UPSC/EdTech creators frame settlements through "Utilitarianism in Ethics"</strong> — devastating systemic critique under the guise of objective education. The top single video (Mrunal Patel, Unacademy) crossed 816,000 views.</p>
         <p class="prose" style="margin-bottom:0;">Independent digital news channels completely outmaneuver mainstream media in audience trust. Mainstream networks using "Relief Rally" / "Overhang Clears" terminology face highly toxic comment sections despite sanitized headline tones.</p>
@@ -598,30 +582,153 @@ a{color:inherit;text-decoration:none;}
       <div class="cc-source">YouTube Data API v3 · Views, likes and comment counts as of scrape date May 20, 2026</div>
     </div>
 
-    <div style="overflow-x:auto;margin-top:4px;">
-      <table class="data-table">
-        <thead>
-          <tr><th>#</th><th>Channel</th><th>Title</th><th>Views</th><th>Likes</th><th>Link</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><span class="rank-badge">1</span></td><td><strong>Mrunal Patel Unacademy</strong></td><td>Adani Bribery Case Dropped by Trump for $10bn — Utilitarianism in Ethics</td><td>816,963</td><td>36,882</td><td><a href="https://www.youtube.com/watch?v=IS_um_7lbmo" target="_blank">↗</a></td></tr>
-          <tr><td><span class="rank-badge">2</span></td><td><strong>USA TODAY</strong></td><td>DOJ releases Epstein files records with accusations against…</td><td>252,004</td><td>2,181</td><td><a href="https://www.youtube.com/watch?v=j5bqZxZeHFI" target="_blank">↗</a></td></tr>
-          <tr><td><span class="rank-badge">3</span></td><td><strong>Article19 India</strong></td><td>BJP नेता बोले 62 हज़ार करोड़ का घोटाला, अडानी मुकदमा कर दे</td><td>163,631</td><td>11,731</td><td><a href="https://www.youtube.com/watch?v=4LKg2zt6nIQ" target="_blank">↗</a></td></tr>
-          <tr><td><span class="rank-badge">4</span></td><td><strong>CNN-News18</strong></td><td>Epstein Files Name Modi? US Drops Adani Charges...</td><td>127,927</td><td>515</td><td><a href="https://www.youtube.com/watch?v=vGQ5rIOxvtc" target="_blank">↗</a></td></tr>
-          <tr><td><span class="rank-badge">5</span></td><td><strong>Aism India</strong></td><td>Gautam Adani Charges Dropped — Full Analysis</td><td>106,895</td><td>5,395</td><td><a href="https://www.youtube.com/watch?v=e3hjtlGvgnc" target="_blank">↗</a></td></tr>
-          <tr><td><span class="rank-badge">6</span></td><td><strong>DoubleCheck By Sanket Upadhyay</strong></td><td>Adanis Hired Trump's Lawyer — What Really Happened</td><td>77,609</td><td>2,742</td><td><a href="https://www.youtube.com/watch?v=BjRrVwWiw8s" target="_blank">↗</a></td></tr>
-          <tr><td><span class="rank-badge">7</span></td><td><strong>The Hindu</strong></td><td>Epstein files: why has this triggered a political controversy</td><td>65,650</td><td>631</td><td><a href="https://www.youtube.com/watch?v=EUbAMgmL-x4" target="_blank">↗</a></td></tr>
-          <tr><td><span class="rank-badge">8</span></td><td><strong>The Lallantop</strong></td><td>96 हज़ार करोड़ का निवेश, 15 हज़ार जॉब, Gautam Adani</td><td>58,888</td><td>964</td><td><a href="https://www.youtube.com/watch?v=j27JyQ65Zt0" target="_blank">↗</a></td></tr>
-          <tr><td><span class="rank-badge">9</span></td><td><strong>varun upasani</strong></td><td>Narendra Modi Danced For Trump & Netanyahu? | Epstein Files</td><td>58,704</td><td>905</td><td><a href="https://www.youtube.com/watch?v=JBkk5-LFYHE" target="_blank">↗</a></td></tr>
-          <tr><td><span class="rank-badge">10</span></td><td><strong>The Indian Express</strong></td><td>"Trashy Ruminations By Convicted Criminal" — DOJ Response</td><td>53,468</td><td>466</td><td><a href="https://www.youtube.com/watch?v=7L17oKSgIMQ" target="_blank">↗</a></td></tr>
-        </tbody>
-      </table>
+    <!-- PAGINATED SOURCES TABLE -->
+    <div id="sources-section" style="margin-top:4px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+        <div style="display:flex;gap:6px;align-items:center;">
+          <span style="font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:rgba(0,0,0,0.40);">Filter:</span>
+          <button class="src-filter-btn active" data-filter="all" onclick="srcFilter('all',this)">All (48)</button>
+          <button class="src-filter-btn" data-filter="yt" onclick="srcFilter('yt',this)">YouTube (30)</button>
+          <button class="src-filter-btn" data-filter="ig" onclick="srcFilter('ig',this)">Instagram (18)</button>
+        </div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(0,0,0,0.35);" id="src-page-info">Page 1 of 5</div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="data-table" id="sources-table">
+          <thead>
+            <tr><th>#</th><th>Platform</th><th>Channel / Account</th><th>Title / Post</th><th>Metric</th><th>Link</th></tr>
+          </thead>
+          <tbody id="sources-tbody"></tbody>
+        </table>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;flex-wrap:wrap;gap:8px;">
+        <div style="font-size:10px;color:rgba(0,0,0,0.38);font-weight:600;letter-spacing:0.5px;">YouTube Data API v3 + Apify Instagram Scraper · May 20, 2026</div>
+        <div style="display:flex;gap:6px;">
+          <button class="src-pg-btn" id="src-prev" onclick="srcPage(-1)">← Prev</button>
+          <span id="src-pg-nums" style="display:flex;gap:4px;"></span>
+          <button class="src-pg-btn" id="src-next" onclick="srcPage(1)">Next →</button>
+        </div>
+      </div>
     </div>
+    <style>
+    .src-filter-btn{font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:4px 11px;border:1px solid rgba(0,0,0,0.18);background:transparent;cursor:pointer;color:rgba(0,0,0,0.45);transition:all .15s;}
+    .src-filter-btn.active,.src-filter-btn:hover{background:var(--bk);color:#fff;border-color:var(--bk);}
+    .src-pg-btn{font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:5px 13px;border:1px solid rgba(0,0,0,0.18);background:transparent;cursor:pointer;color:rgba(0,0,0,0.45);transition:all .15s;}
+    .src-pg-btn:hover:not(:disabled){background:var(--bk);color:#fff;border-color:var(--bk);}
+    .src-pg-btn:disabled{opacity:.3;cursor:default;}
+    .src-pg-num{font-size:9px;font-weight:900;padding:5px 9px;border:1px solid rgba(0,0,0,0.12);cursor:pointer;background:transparent;color:rgba(0,0,0,0.45);}
+    .src-pg-num.active{background:var(--bk);color:#fff;border-color:var(--bk);}
+    .plat-yt{background:#c0392b;color:#fff;font-size:8px;font-weight:900;letter-spacing:1px;padding:2px 7px;text-transform:uppercase;}
+    .plat-ig{background:#2c3e50;color:#fff;font-size:8px;font-weight:900;letter-spacing:1px;padding:2px 7px;text-transform:uppercase;}
+    </style>
+    <script>
+    const ALL_SOURCES = [
+      // YOUTUBE — sorted by views (30 total, trimmed irrelevant)
+      {type:'yt',ch:'Mrunal Patel Unacademy',title:'Adani Bribery Case Dropped by Trump for $10bn — Utilitarianism in Ethics',metric:'816,963 views',url:'https://www.youtube.com/watch?v=IS_um_7lbmo'},
+      {type:'yt',ch:'USA TODAY',title:'DOJ releases Epstein files records with accusations against Trump',metric:'252,004 views',url:'https://www.youtube.com/watch?v=j5bqZxZeHFI'},
+      {type:'yt',ch:'Article19 India',title:'BJP नेता बोले 62 हज़ार करोड़ का घोटाला, अडानी मुकदमा कर दे',metric:'163,631 views',url:'https://www.youtube.com/watch?v=4LKg2zt6nIQ'},
+      {type:'yt',ch:'CNN-News18',title:'Epstein Files Name Modi? US Drops Adani Charges — Explained',metric:'127,927 views',url:'https://www.youtube.com/watch?v=vGQ5rIOxvtc'},
+      {type:'yt',ch:'Aism India',title:'Gautam Adani Charges Dropped — Full Analysis',metric:'106,895 views',url:'https://www.youtube.com/watch?v=e3hjtlGvgnc'},
+      {type:'yt',ch:'DoubleCheck By Sanket Upadhyay',title:'Adanis Hired Trump\'s Lawyer — What Really Happened',metric:'77,609 views',url:'https://www.youtube.com/watch?v=BjRrVwWiw8s'},
+      {type:'yt',ch:'The Hindu',title:'Epstein files: why has this triggered a political controversy in India?',metric:'65,650 views',url:'https://www.youtube.com/watch?v=EUbAMgmL-x4'},
+      {type:'yt',ch:'The Lallantop',title:'96 हज़ार करोड़ का निवेश, 15 हज़ार जॉब, Gautam Adani — Trump को क्या ऑफर?',metric:'58,888 views',url:'https://www.youtube.com/watch?v=j27JyQ65Zt0'},
+      {type:'yt',ch:'The Indian Express',title:'"Trashy Ruminations By Convicted Criminal" — DOJ Response',metric:'53,468 views',url:'https://www.youtube.com/watch?v=7L17oKSgIMQ'},
+      {type:'yt',ch:'Satya Hindi सत्य हिन्दी',title:'Adani Bribery Case: 14 महीने बाद US कोर्ट का बड़ा एक्शन',metric:'44,157 views',url:'https://www.youtube.com/watch?v=-3xjDaGdsrc'},
+      {type:'yt',ch:'The Public India',title:'US drops fraud charges as Adani pledges $10B — Hired Trump\'s lawyer, quid pro quo | LIVE',metric:'34,853 views',url:'https://www.youtube.com/watch?v=bakNydaXWfQ'},
+      {type:'yt',ch:'The Week',title:'Why the US agency wants to bypass India government and serve legal notice to Adani | EXPLAINED',metric:'30,888 views',url:'https://www.youtube.com/watch?v=zIsBn3ivcD4'},
+      {type:'yt',ch:'Zee Business',title:'Adani Group Settles with US Treasury! Will Adani Stocks Bounce Back? | Anil Singhvi',metric:'29,145 views',url:'https://www.youtube.com/watch?v=_ifnPP8q3KI'},
+      {type:'yt',ch:'Anurag Singh Jakhar',title:'How Adani got his case dismissed in the US?',metric:'24,293 views',url:'https://www.youtube.com/watch?v=IbZNFPx53Jo'},
+      {type:'yt',ch:'Satya Hindi सत्य हिन्दी',title:'Satya Hindi News Bulletin: Adani Accepts Summon | US Bribery Case | Top News',metric:'15,475 views',url:'https://www.youtube.com/watch?v=SSawXcambRY'},
+      {type:'yt',ch:'Satya Hindi सत्य हिन्दी',title:'PM Modi Blackmailed? Epstein Files & Adani Case का सच | India-US Trade Deal',metric:'12,525 views',url:'https://www.youtube.com/watch?v=pjFvhyGww5Q'},
+      {type:'yt',ch:'Prof K Nageshwar',title:'US To Drop Corruption Charges On Adani — అదానీ పై అవినీతి ఆరోపణలు',metric:'10,713 views',url:'https://www.youtube.com/watch?v=_DnDy2D8-sU'},
+      {type:'yt',ch:'THE ROOSTER NEWS',title:'Adani Pays $18 Million US Penalty — Gautam Adani SEC Settlement Explained',metric:'10,169 views',url:'https://www.youtube.com/watch?v=EKvViDUIwf0'},
+      {type:'yt',ch:'NDTV',title:'Adani News Today | US Drops All Charges Against Gautam Adani, Case Closed Permanently',metric:'5,806 views',url:'https://www.youtube.com/watch?v=jRIiq05jQmI'},
+      {type:'yt',ch:'Bloomberg Television',title:'Billionaire Adani Pays $18 Million to Settle US Bribery Case',metric:'4,456 views',url:'https://www.youtube.com/watch?v=bJRt2uZsqUc'},
+      {type:'yt',ch:'Business Standard',title:'Relief for Adani Group: Why did the US drop all charges against Gautam Adani',metric:'3,247 views',url:'https://www.youtube.com/watch?v=fCH8fdH9L8U'},
+      {type:'yt',ch:'The Indian Express',title:'US May Drop Criminal Charges Against Gautam Adani',metric:'3,245 views',url:'https://www.youtube.com/watch?v=qZ6vk0a6rvo'},
+      {type:'yt',ch:'Aaj Tak',title:'Breaking News: US DOJ ने Adani के खिलाफ सभी आरोप हटाए, मामला हमेशा के लिए बंद',metric:'3,075 views',url:'https://www.youtube.com/watch?v=coDgE6h2FSs'},
+      {type:'yt',ch:'Satya Hindi सत्य हिन्दी',title:'Adani Group का Trump के वकील को क्यों किया Hire? | Prof Muqtedar Khan',metric:'2,768 views',url:'https://www.youtube.com/watch?v=_KsthKQ4IqM'},
+      {type:'yt',ch:'Reuters',title:'US set to drop criminal fraud case against India\'s Adani: sources',metric:'2,713 views',url:'https://www.youtube.com/watch?v=by5eD5nAMn4'},
+      {type:'yt',ch:'NDTV Profit',title:'US Authorities Moving to End Fraud Cases Against Gautam Adani',metric:'2,190 views',url:'https://www.youtube.com/watch?v=u8_oFQKNZqg'},
+      {type:'yt',ch:'India Today Global',title:'US Reaches $275 Million Settlement With Adani Over Alleged Iran Sanctions Violations',metric:'1,484 views',url:'https://www.youtube.com/watch?v=bVjlH9dWBkY'},
+      {type:'yt',ch:'NDTV Profit',title:'Adani Group Settles With US OFAC: Pays $275 Million Penalty Over Sanctioned Iranian Gas',metric:'861 views',url:'https://www.youtube.com/watch?v=sTEyxmOxPuw'},
+      {type:'yt',ch:'Mint',title:'US Court To Drop Criminal Case Against Gautam Adani Amid $10 Billion Investment Proposal',metric:'1,503 views',url:'https://www.youtube.com/watch?v=edTl77z2KAY'},
+      {type:'yt',ch:'Gyaani 2.0',title:'NARENDRA MODI, MEA INTERNATIONAL EMBARRASSMENT | USA DROP ADANI BRIBERY CASE',metric:'3,779 views',url:'https://www.youtube.com/watch?v=4ztcMjpEpU0'},
+      // INSTAGRAM — 18 posts from scraped dataset
+      {type:'ig',ch:'@meteor.abcd',title:'Reel: "Modi-Trump-Adani Axis" — geopolitical quid pro quo narrative, Indian domestic framing. Top comment: @anant_maheshwari06 (3,417 likes)',metric:'3,417 top comment likes',url:'https://www.instagram.com/reel/DUrm9oYkivs/'},
+      {type:'ig',ch:'@longbeachleeusn',title:'Reel: US/Western perspective on DOJ dismissal and institutional rot — pay-to-play framing',metric:'Comments scraped',url:'https://www.instagram.com/reel/DYVNCBcFbaz/'},
+      {type:'ig',ch:'@(post) DYWZkMOPIoL',title:'Post: Capital flight & Modi angle. Top comment: @sangeetha_kristal (914 likes) — "India\'s move to halt Russian oil purchases was a return favor"',metric:'914 top comment likes',url:'https://www.instagram.com/p/DYWZkMOPIoL/'},
+      {type:'ig',ch:'@marketswithjayant',title:'Reel: Retail investor reaction — "buy the dip" nihilism. Top comment: @s1mply.nimish._.0 (419 likes) "Adani escapes bribery by bribing the bribery corporation"',metric:'419 top comment likes',url:'https://www.instagram.com/reel/DYWXjztzuLF/'},
+      {type:'ig',ch:'@rada_theexplorer',title:'Reel: "This Monopoly is someday going to bring India to its knees..." — anti-monopoly analysis reel',metric:'Comments scraped',url:'https://www.instagram.com/reel/DTqU0LfiEeM/'},
+      {type:'ig',ch:'@(reel) DYbtlHsoK13',title:'Reel: Oil/Russia angle. Top comment: @train_quill (544 likes) — "No wonder we can\'t buy oil from Russia."',metric:'544 top comment likes',url:'https://www.instagram.com/reel/DYbtlHsoK13/'},
+      {type:'ig',ch:'@tion_none',title:'Reel: "Bro bribed out of a bribery case 😭" — viral sarcasm post on DOJ case dismissal',metric:'259 top comment likes',url:'https://www.instagram.com/reel/DYU9rM9PVpw/'},
+      {type:'ig',ch:'@jayakarpramod',title:'Reel: "These massive companies generate massive tax revenues" — utilitarian defense framing',metric:'Comments scraped',url:'https://www.instagram.com/reel/DYfIENGBZ_T/'},
+      {type:'ig',ch:'@(post) DYjEHU1k3wr',title:'Post: Educational breakdown of DOJ case. Top comment: @sumeet_4679 (35 likes) — "Reminds me of Succession: Money wins. Always"',metric:'35 top comment likes',url:'https://www.instagram.com/p/DYjEHU1k3wr/'},
+      {type:'ig',ch:'@(post) DYfQ1AoE0-R',title:'Post: Bribery irony frame. Top comment: @buchyw (138 likes) — "😂 Bribed to close a bribery case!"',metric:'138 top comment likes',url:'https://www.instagram.com/p/DYfQ1AoE0-R/'},
+      {type:'ig',ch:'@(reel) DYfiwNaT7mw',title:'Reel: US media vs Indian media comparison. Top comment: @abhishekanandbhagat (127 likes) — "US media has guys to ask, Indian media can never ask Modi"',metric:'127 top comment likes',url:'https://www.instagram.com/reel/DYfiwNaT7mw/'},
+      {type:'ig',ch:'@(reel) DYfW-hNsVDw',title:'Reel: Capital flight framing. Top comment: @fanclub_rivalry (10 likes) — "Ise kahte hy desh ka paisa american ko dena"',metric:'Comments scraped',url:'https://www.instagram.com/reel/DYfW-hNsVDw/'},
+      {type:'ig',ch:'@(reel) DYjJ-6NvHIe',title:'Reel: Judicial trust collapse. Top comment: @jamirmoalong (19 likes) — "Country in shambles"',metric:'Comments scraped',url:'https://www.instagram.com/reel/DYjJ-6NvHIe/'},
+      {type:'ig',ch:'@(reel) DYXc5WrxP43',title:'Reel: Epstein files + India angle. Top comment: @sharda.nayar (8 likes) — "Indian banks will be emptied with the help of \'friend\'"',metric:'Comments scraped',url:'https://www.instagram.com/reel/DYXc5WrxP43/'},
+      {type:'ig',ch:'@(reel) DXEP-yFk8Z3',title:'Reel: DOJ dismissal reaction. Top comment: @karan2395 (643 likes)',metric:'643 top comment likes',url:'https://www.instagram.com/reel/DXEP-yFk8Z3/'},
+      {type:'ig',ch:'@(reel) DT2X9V-gYYs',title:'Reel: Market/FII reaction to case resolution. Top comment: @ramnikesh11 (28 likes)',metric:'Comments scraped',url:'https://www.instagram.com/reel/DT2X9V-gYYs/'},
+      {type:'ig',ch:'@(reel) DYXUx-JNXxw',title:'Reel: Capitalist class commentary. Top comment: @khantaj55 — "दुनिया में पूंजीपतियों का राज" (Capitalists rule the world)',metric:'Comments scraped',url:'https://www.instagram.com/reel/DYXUx-JNXxw/'},
+      {type:'ig',ch:'@(reel) DYhvIJEyWW_',title:'Reel: General DOJ case commentary, mixed sentiment thread',metric:'Comments scraped',url:'https://www.instagram.com/reel/DYhvIJEyWW_/'},
+    ];
+    let srcCurrentPage = 1;
+    let srcFilter_active = 'all';
+    const SRC_PER_PAGE = 10;
 
-    <div style="height:28px;"></div>
+    function getFilteredSources(){
+      if(srcFilter_active==='all') return ALL_SOURCES;
+      return ALL_SOURCES.filter(s=>s.type===srcFilter_active);
+    }
+
+    function srcFilter(type, btn){
+      srcFilter_active = type;
+      srcCurrentPage = 1;
+      document.querySelectorAll('.src-filter-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      renderSourcesTable();
+    }
+
+    function srcPage(dir){
+      const total = Math.ceil(getFilteredSources().length / SRC_PER_PAGE);
+      srcCurrentPage = Math.max(1, Math.min(total, srcCurrentPage + dir));
+      renderSourcesTable();
+    }
+
+    function renderSourcesTable(){
+      const filtered = getFilteredSources();
+      const total = Math.ceil(filtered.length / SRC_PER_PAGE);
+      const start = (srcCurrentPage-1)*SRC_PER_PAGE;
+      const rows = filtered.slice(start, start+SRC_PER_PAGE);
+      const tbody = document.getElementById('sources-tbody');
+      tbody.innerHTML = rows.map((r,i)=>{
+        const globalIdx = start+i+1;
+        const badge = `<span class="rank-badge">${globalIdx}</span>`;
+        const plat = r.type==='yt' ? `<span class="plat-yt">YT</span>` : `<span class="plat-ig">IG</span>`;
+        return `<tr>
+          <td>${badge}</td>
+          <td>${plat}</td>
+          <td><strong>${r.ch}</strong></td>
+          <td>${r.title}</td>
+          <td style="white-space:nowrap;font-size:11px;color:var(--mid);">${r.metric}</td>
+          <td><a href="${r.url}" target="_blank">↗</a></td>
+        </tr>`;
+      }).join('');
+      document.getElementById('src-page-info').textContent = `Page ${srcCurrentPage} of ${total}`;
+      document.getElementById('src-prev').disabled = srcCurrentPage===1;
+      document.getElementById('src-next').disabled = srcCurrentPage===total;
+      // Page nums
+      const pgNums = document.getElementById('src-pg-nums');
+      pgNums.innerHTML = Array.from({length:total},(_,i)=>`<button class="src-pg-num${i+1===srcCurrentPage?' active':''}" onclick="srcCurrentPage=${i+1};renderSourcesTable()">${i+1}</button>`).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', renderSourcesTable);
+    </script>
 
     <!-- Finance -->
-    <div class="ey" style="margin-top:8px;">Finance Community Pulse · IG + YT</div>
+    <div class="ey" style="margin-top:28px;">Finance Community Pulse · IG + YT</div>
     <h3 style="font-size:clamp(24px,2.5vw,38px);font-weight:900;letter-spacing:-1px;margin-bottom:18px;">Ethical Outrage Meets Financial Nihilism</h3>
     <div class="g2">
       <div class="cc">
@@ -674,7 +781,7 @@ a{color:inherit;text-decoration:none;}
       </div>
       <div class="impl-card" style="background:var(--bk3);border-color:rgba(255,255,255,0.08);border-top-color:rgba(255,255,255,0.35);">
         <div class="impl-card-label" style="color:rgba(255,255,255,0.45);">04 — Narrative White Space</div>
-        <div class="impl-card-title" style="color:#fff;">Champion SMEs & Decentralization</div>
+        <div class="impl-card-title" style="color:#fff;">Champion SMEs &amp; Decentralization</div>
         <p class="impl-card-body" style="color:rgba(255,255,255,0.60);">Massive positive social capital exists, untapped. Resentment against corporate monopolies is at a peak. Brands that <strong style="color:#fff;">authentically champion SMEs, decentralized supply chains, and transparent business practices</strong> can capture this moment. "Antithesis of the billionaire boy club" is the most lucrative positioning available in the Indian digital market right now.</p>
       </div>
     </div>
@@ -703,7 +810,7 @@ a{color:inherit;text-decoration:none;}
         <div class="q-meta"><span class="q-handle">@easylearning1.2</span><span class="q-platform">YT · 524 likes</span></div>
       </div>
       <div class="q-card">
-        <div class="q-text">"He was accused of Bribery & he saved himself by legally bribing US courts. Guess who is going to end-up paying that bribe money. 😂"</div>
+        <div class="q-text">"He was accused of Bribery &amp; he saved himself by legally bribing US courts. Guess who is going to end-up paying that bribe money. 😂"</div>
         <div class="q-meta"><span class="q-handle">@amir.nasir</span><span class="q-platform">IG</span></div>
       </div>
       <div class="q-card">
@@ -735,14 +842,14 @@ a{color:inherit;text-decoration:none;}
         <div class="q-meta"><span class="q-handle">@lynnlawson184</span><span class="q-platform">IG</span></div>
       </div>
       <div class="q-card">
-        <div class="q-text">"Send ED team to America"</div>
-        <div class="q-meta"><span class="q-handle">@joeljohn3194</span><span class="q-platform">YT · 316 likes</span></div>
+        <div class="q-text">"No wonder we can't buy oil from Russia."</div>
+        <div class="q-meta"><span class="q-handle">@train_quill</span><span class="q-platform">IG · 544 likes</span></div>
       </div>
     </div>
     <div class="data-fn" style="margin-top:16px;">All quotes above pulled verbatim from Instagram and YouTube comment datasets · Scraped May 14–20, 2026 · Like counts as of scrape date</div>
 
     <!-- Background -->
-    <div style="height:56px;"></div>
+    <div style="margin-top:48px;"></div>
     <div class="ey" id="background">Case Background</div>
     <h3 style="font-size:clamp(24px,2.5vw,38px);font-weight:900;letter-spacing:-1px;margin-bottom:24px;">From Indictment to Dismissal</h3>
     <div class="g2">
@@ -774,7 +881,6 @@ Chart.defaults.font.size = 11;
 const TL = {color:'rgba(0,0,0,0.45)',font:{size:11,family:"'League Spartan', sans-serif"}};
 const GL = {color:'rgba(0,0,0,0.06)',borderDash:[2,4]};
 
-// Color palettes for charts
 const COLORS_SENTIMENT = ['#1a1a2e','#16213e','#0f3460','#533483','#e94560','#f5a623','#7ed321','#4a90e2','#bd10e0','#50e3c2','#9b9b9b'];
 const COLORS_THEME = ['#c0392b','#e67e22','#f1c40f','#27ae60','#2980b9','#8e44ad','#16a085','#d35400'];
 const COLORS_LANG = ['#1a1a2e','#e94560','#f5a623','#27ae60'];
@@ -787,26 +893,12 @@ const COLORS_LANG = ['#1a1a2e','#e94560','#f5a623','#27ae60'];
   const total = data.reduce((a,b)=>a+b,0);
   new Chart(ctx, {
     type:'doughnut',
-    data:{
-      labels,
-      datasets:[{
-        data,
-        backgroundColor:COLORS_SENTIMENT,
-        borderColor:'#fff',
-        borderWidth:2,
-        hoverOffset:6
-      }]
-    },
+    data:{labels,datasets:[{data,backgroundColor:COLORS_SENTIMENT,borderColor:'#fff',borderWidth:2,hoverOffset:6}]},
     options:{
-      responsive:true, maintainAspectRatio:false, cutout:'52%',
+      responsive:true,maintainAspectRatio:false,cutout:'52%',
       plugins:{
         legend:{position:'right',labels:{color:'rgba(0,0,0,0.60)',boxWidth:10,font:{size:10},padding:7}},
-        datalabels:{
-          display:ctx=>ctx.dataset.data[ctx.dataIndex]/total > 0.04,
-          color:'#fff',
-          font:{size:10,weight:900},
-          formatter:(v)=>((v/total)*100).toFixed(0)+'%'
-        },
+        datalabels:{display:ctx=>ctx.dataset.data[ctx.dataIndex]/total>0.04,color:'#fff',font:{size:10,weight:900},formatter:(v)=>((v/total)*100).toFixed(0)+'%'},
         tooltip:{callbacks:{label:c=>` ${c.label}: ${((c.parsed/total)*100).toFixed(1)}%`}}
       }
     }
@@ -820,24 +912,16 @@ const COLORS_LANG = ['#1a1a2e','#e94560','#f5a623','#27ae60'];
     type:'bar',
     data:{
       labels:['Neg: Sarcastic','Neg: Cynical','Neg: Anti-Govt','Neg: Outraged','Neutral/Positive'],
-      datasets:[{
-        label:'% of weighted engagement',
-        data:[41.5,38.2,11.3,7.1,1.9],
-        backgroundColor:['#c0392b','#e67e22','#f39c12','#8e44ad','#27ae60'],
-        borderWidth:0, borderRadius:3
-      }]
+      datasets:[{label:'% of weighted engagement',data:[41.5,38.2,11.3,7.1,1.9],backgroundColor:['#c0392b','#e67e22','#f39c12','#8e44ad','#27ae60'],borderWidth:0,borderRadius:3}]
     },
     options:{
-      indexAxis:'y', responsive:true, maintainAspectRatio:false,
+      indexAxis:'y',responsive:true,maintainAspectRatio:false,
       plugins:{
         legend:{display:false},
         datalabels:{color:'#fff',anchor:'end',align:'start',font:{size:11,weight:900},formatter:v=>v+'%'},
         tooltip:{callbacks:{label:c=>` ${c.parsed.x}% of weighted engagement`}}
       },
-      scales:{
-        x:{grid:GL,ticks:{...TL,callback:v=>v+'%'},max:50},
-        y:{grid:{display:false},ticks:TL}
-      }
+      scales:{x:{grid:GL,ticks:{...TL,callback:v=>v+'%'},max:50},y:{grid:{display:false},ticks:TL}}
     }
   });
 })();
@@ -849,14 +933,10 @@ const COLORS_LANG = ['#1a1a2e','#e94560','#f5a623','#27ae60'];
     type:'bar',
     data:{
       labels:['MONEY BUYS\nJUSTICE','POLITICAL\nNEXUS','BRIBERY\nIRONY','TAXPAYER\nMONEY','DARK\nHUMOUR','CORPORATE\nMONOPOLY','TRUMP\nANGLE','JUDICIAL\nDISTRUST'],
-      datasets:[{
-        data:[24.1,18.1,14.4,11.8,11.1,8.1,6.7,5.6],
-        backgroundColor:COLORS_THEME,
-        borderWidth:0, borderRadius:3
-      }]
+      datasets:[{data:[24.1,18.1,14.4,11.8,11.1,8.1,6.7,5.6],backgroundColor:COLORS_THEME,borderWidth:0,borderRadius:3}]
     },
     options:{
-      responsive:true, maintainAspectRatio:false,
+      responsive:true,maintainAspectRatio:false,
       plugins:{
         legend:{display:false},
         datalabels:{color:'#fff',anchor:'end',align:'start',font:{size:10,weight:900},formatter:v=>v},
@@ -864,7 +944,7 @@ const COLORS_LANG = ['#1a1a2e','#e94560','#f5a623','#27ae60'];
       },
       scales:{
         x:{grid:{display:false},ticks:{...TL,font:{size:10}}},
-        y:{grid:GL,ticks:{...TL},max:28,title:{display:true,text:'Normalized Share',color:'rgba(0,0,0,0.38)',font:{size:10}}}
+        y:{grid:GL,ticks:TL,max:28,title:{display:true,text:'Normalized Share',color:'rgba(0,0,0,0.38)',font:{size:10}}}
       }
     }
   });
@@ -877,23 +957,12 @@ const COLORS_LANG = ['#1a1a2e','#e94560','#f5a623','#27ae60'];
   const labels = ['English','Emoji/Symbol','Hinglish','Hindi'];
   new Chart(ctx,{
     type:'doughnut',
-    data:{
-      labels,
-      datasets:[{
-        data,
-        backgroundColor:COLORS_LANG,
-        borderColor:'#fff', borderWidth:2, hoverOffset:4
-      }]
-    },
+    data:{labels,datasets:[{data,backgroundColor:COLORS_LANG,borderColor:'#fff',borderWidth:2,hoverOffset:4}]},
     options:{
-      responsive:true, maintainAspectRatio:false, cutout:'52%',
+      responsive:true,maintainAspectRatio:false,cutout:'52%',
       plugins:{
         legend:{position:'right',labels:{color:'rgba(0,0,0,0.60)',boxWidth:9,font:{size:10},padding:5}},
-        datalabels:{
-          display:ctx=>ctx.dataset.data[ctx.dataIndex]>4,
-          color:'#fff',font:{size:10,weight:900},
-          formatter:v=>v+'%'
-        },
+        datalabels:{display:ctx=>ctx.dataset.data[ctx.dataIndex]>4,color:'#fff',font:{size:10,weight:900},formatter:v=>v+'%'},
         tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed}%`}}
       }
     }
@@ -904,25 +973,15 @@ const COLORS_LANG = ['#1a1a2e','#e94560','#f5a623','#27ae60'];
 (function(){
   const ctx = document.getElementById('langDonutYT');
   const data = [86.4,13.6];
-  const labels = ['English (38 videos)','Hindi (6 videos)'];
+  const labels = ['English (26 videos)','Hindi (4 videos)'];
   new Chart(ctx,{
     type:'doughnut',
-    data:{
-      labels,
-      datasets:[{
-        data,
-        backgroundColor:['#1a1a2e','#e94560'],
-        borderColor:'#fff', borderWidth:2, hoverOffset:4
-      }]
-    },
+    data:{labels,datasets:[{data,backgroundColor:['#1a1a2e','#e94560'],borderColor:'#fff',borderWidth:2,hoverOffset:4}]},
     options:{
-      responsive:true, maintainAspectRatio:false, cutout:'52%',
+      responsive:true,maintainAspectRatio:false,cutout:'52%',
       plugins:{
         legend:{position:'right',labels:{color:'rgba(0,0,0,0.60)',boxWidth:9,font:{size:10},padding:5}},
-        datalabels:{
-          color:'#fff',font:{size:11,weight:900},
-          formatter:v=>v+'%'
-        },
+        datalabels:{color:'#fff',font:{size:11,weight:900},formatter:v=>v+'%'},
         tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed}%`}}
       }
     }
@@ -943,14 +1002,10 @@ const COLORS_LANG = ['#1a1a2e','#e94560','#f5a623','#27ae60'];
       ]
     },
     options:{
-      responsive:true, maintainAspectRatio:false,
+      responsive:true,maintainAspectRatio:false,
       plugins:{
         legend:{position:'bottom',labels:{color:'rgba(0,0,0,0.55)',boxWidth:10,font:{size:11},padding:14}},
-        datalabels:{
-          display:ctx=>ctx.dataset.data[ctx.dataIndex]>2,
-          color:'#fff',font:{size:10,weight:900},
-          formatter:v=>v+'%'
-        },
+        datalabels:{display:ctx=>ctx.dataset.data[ctx.dataIndex]>2,color:'#fff',font:{size:10,weight:900},formatter:v=>v+'%'},
         tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y}%`}}
       },
       scales:{
@@ -971,22 +1026,13 @@ const COLORS_LANG = ['#1a1a2e','#e94560','#f5a623','#27ae60'];
     type:'bar',
     data:{
       labels:channels,
-      datasets:[{
-        label:'Views',
-        data:views,
-        backgroundColor:barColors,
-        borderWidth:0, borderRadius:3
-      }]
+      datasets:[{label:'Views',data:views,backgroundColor:barColors,borderWidth:0,borderRadius:3}]
     },
     options:{
-      responsive:true, maintainAspectRatio:false,
+      responsive:true,maintainAspectRatio:false,
       plugins:{
         legend:{display:false},
-        datalabels:{
-          color:'#fff',anchor:'end',align:'start',
-          font:{size:9,weight:900},
-          formatter:v=>v>=1000?Math.round(v/1000)+'K':v
-        },
+        datalabels:{color:'#fff',anchor:'end',align:'start',font:{size:9,weight:900},formatter:v=>v>=1000?Math.round(v/1000)+'K':v},
         tooltip:{callbacks:{label:c=>` Views: ${Number(c.parsed.y).toLocaleString()}`}}
       },
       scales:{
